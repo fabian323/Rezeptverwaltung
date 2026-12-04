@@ -11,8 +11,10 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 
 import javax.imageio.IIOImage;
 import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
 import javax.imageio.ImageWriteParam;
 import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageInputStream;
 import javax.imageio.stream.ImageOutputStream;
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -22,6 +24,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,6 +40,8 @@ public class ImageStorageService {
 
 	public static final long MAX_BYTES = 10L * 1024 * 1024;
 	public static final int THUMB_EDGE = 400;
+	/** Obergrenze für Bildpunkte: größere Bilder würden beim Dekodieren zu viel Speicher belegen. */
+	public static final long MAX_PIXELS = 40L * 1_000_000;
 	private static final float THUMB_QUALITY = 0.85f;
 
 	/** Ergebnis eines Uploads: relative Pfade (unter DATA_DIR) und Typ des Originals. */
@@ -57,6 +62,7 @@ public class ImageStorageService {
 		if (extension == null) {
 			throw new ApiException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "error.unsupportedMediaType");
 		}
+		requireMaxPixels(content);
 		BufferedImage original = decode(content);
 		if (original == null) {
 			throw new ApiException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "error.unsupportedMediaType");
@@ -115,6 +121,36 @@ public class ImageStorageService {
 			return "png";
 		}
 		return null;
+	}
+
+	/**
+	 * Liest nur die Bildmaße aus dem Dateikopf und lehnt Bilder über {@link #MAX_PIXELS} ab, bevor sie
+	 * dekodiert werden. Ein unlesbarer Kopf wird hier nicht gemeldet; die Dekodierung liefert dann 415.
+	 */
+	static void requireMaxPixels(byte[] content) {
+		try (ImageInputStream input = ImageIO.createImageInputStream(new ByteArrayInputStream(content))) {
+			if (input == null) {
+				return;
+			}
+			Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
+			if (!readers.hasNext()) {
+				return;
+			}
+			ImageReader reader = readers.next();
+			try {
+				reader.setInput(input);
+				long pixels = (long) reader.getWidth(0) * reader.getHeight(0);
+				if (pixels > MAX_PIXELS) {
+					throw new ApiException(HttpStatus.BAD_REQUEST, "error.imageTooManyPixels");
+				}
+			} catch (IOException e) {
+				// unlesbarer Kopf: die Dekodierung meldet 415
+			} finally {
+				reader.dispose();
+			}
+		} catch (IOException e) {
+			// Stream nicht lesbar: die Dekodierung meldet 415
+		}
 	}
 
 	private static BufferedImage decode(byte[] content) {

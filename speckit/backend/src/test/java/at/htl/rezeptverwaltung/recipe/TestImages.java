@@ -30,6 +30,31 @@ public final class TestImages {
 		return data;
 	}
 
+	/**
+	 * Nur der PNG-Kopf (Signatur und IHDR mit den Maßen), ohne Bilddaten: Die Größe steht im Kopf, das Bild
+	 * wäre beim Dekodieren riesig. Dient dem Test der Pixelgrenze.
+	 */
+	public static byte[] pngHeader(int width, int height) {
+		java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+		out.writeBytes(new byte[] {(byte) 0x89, 'P', 'N', 'G', (byte) 13, (byte) 10, (byte) 0x1A, (byte) 10});
+		java.nio.ByteBuffer ihdr = java.nio.ByteBuffer.allocate(13);
+		ihdr.putInt(width).putInt(height).put((byte) 8).put((byte) 2).put((byte) 0).put((byte) 0).put((byte) 0);
+		writeChunk(out, "IHDR", ihdr.array());
+		writeChunk(out, "IEND", new byte[0]);
+		return out.toByteArray();
+	}
+
+	private static void writeChunk(java.io.ByteArrayOutputStream out, String type, byte[] data) {
+		byte[] typeBytes = type.getBytes(StandardCharsets.US_ASCII);
+		out.writeBytes(java.nio.ByteBuffer.allocate(4).putInt(data.length).array());
+		out.writeBytes(typeBytes);
+		out.writeBytes(data);
+		java.util.zip.CRC32 crc = new java.util.zip.CRC32();
+		crc.update(typeBytes);
+		crc.update(data);
+		out.writeBytes(java.nio.ByteBuffer.allocate(4).putInt((int) crc.getValue()).array());
+	}
+
 	public static byte[] pdf() {
 		return "%PDF-1.4\n%test\n".getBytes(StandardCharsets.US_ASCII);
 	}

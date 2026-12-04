@@ -125,6 +125,32 @@ class RecipeImageTest extends TestSupport {
 	}
 
 	@Test
+	void bildMitMehrAls40MegapixelnWirdVorDemDekodierenMit400Abgelehnt() throws Exception {
+		Tenant tenant = createTenant("Bild-Pixel");
+		AppUser user = createUser(tenant, Role.USER);
+		long recipeId = createRecipe(user);
+
+		// 8000 x 6000 = 48 Megapixel; die Datei selbst ist winzig, der Speicher beim Dekodieren nicht
+		MvcResult result = upload(user, recipeId, "riesig.png", "image/png", TestImages.pngHeader(8000, 6000));
+
+		assertThat(result.getResponse().getStatus()).isEqualTo(400);
+		assertThat(JSON.readTree(result.getResponse().getContentAsString()).path("message").asText()).contains("40");
+	}
+
+	@Test
+	void bildMitGenau40MegapixelnWirdNichtAbgelehnt() throws Exception {
+		Tenant tenant = createTenant("Bild-Pixel-Grenze");
+		AppUser user = createUser(tenant, Role.USER);
+		long recipeId = createRecipe(user);
+
+		// 8000 x 5000 = 40 Megapixel: genau die Grenze ist noch erlaubt (Dekodierung scheitert hier an
+		// den fehlenden Bilddaten, nicht an der Größe, daher wird 415 erwartet, nicht 400)
+		MvcResult result = upload(user, recipeId, "grenze.png", "image/png", TestImages.pngHeader(8000, 5000));
+
+		assertThat(result.getResponse().getStatus()).isEqualTo(415);
+	}
+
+	@Test
 	void webpLiefert415() throws Exception {
 		Tenant tenant = createTenant("Bild-WebP");
 		AppUser user = createUser(tenant, Role.USER);
