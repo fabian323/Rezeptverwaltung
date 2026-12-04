@@ -1,50 +1,93 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Rezeptverwaltung (GourmetDesk) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-First
+Jede Funktion entsteht nach dem Spec-Kit-Ablauf: `/speckit-specify` → (`/speckit-clarify`) →
+`/speckit-plan` → `/speckit-tasks` → `/speckit-implement`.
+- Es wird KEIN Produktivcode geschrieben, für den es keine Spezifikation unter `specs/` gibt.
+- Spezifikationen beschreiben *was* und *warum* aus Sicht der Nutzer:innen, nicht *wie*.
+- Jede User Story hat prüfbare Akzeptanzkriterien (Gegeben / Wenn / Dann).
+- Ändert sich eine Anforderung, wird zuerst die Spezifikation angepasst, dann der Code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Begründung: Das Projekt wird bewusst neu und nachvollziehbar aufgebaut; Spezifikation, Plan
+und Aufgaben sind die Dokumentation für Lehrkraft und Team.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Mandantentrennung & Sicherheit (NON-NEGOTIABLE)
+- Daten eines Mandanten (Kochraum/Haushalt) DÜRFEN für Benutzer:innen anderer Mandanten nie
+  sichtbar oder änderbar sein; jede Abfrage filtert serverseitig nach Mandant.
+- Rollen: Administrator (systemweit), Mandantenadministrator, Benutzer. Berechtigungen werden im
+  Backend geprüft – das Frontend blendet nur aus.
+- Passwörter nur als BCrypt-Hash; Anmeldung über signierte Tokens; Fehlversuche werden begrenzt.
+- Geheimnisse (API-Keys, Token-Schlüssel, Datenbank) stehen NIE im Repository, sondern in
+  Umgebungsvariablen bzw. im Datenordner.
+- Externe URLs (z. B. Rezept-Import) werden gegen Zugriffe ins interne Netz abgesichert.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Begründung: Mehrere Haushalte/Küchen teilen sich einen Server; ein Datenleck wäre der
+schwerste denkbare Fehler.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Testbar & nachweisbar
+- Jede User Story wird durch automatisierte Tests abgesichert (Backend: Unit- und
+  Integrationstests; mindestens ein Test pro Akzeptanzkriterium mit Priorität P1).
+- Mandantentrennung und Rollenrechte haben eigene Tests, die fremden Zugriff gezielt versuchen.
+- Ein Stand gilt nur als fertig, wenn Build und alle Tests grün sind und die Funktion einmal
+  im laufenden Programm vorgeführt wurde.
+- Fehler werden zuerst mit einem fehlschlagenden Test nachgestellt, dann behoben.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Begründung: Das Projekt wird bewertet und von zwei Personen entwickelt; Tests verhindern, dass
+Änderungen des einen die Arbeit des anderen still kaputt machen.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Selbst gehostet & datensparsam
+- Das Programm läuft als EIN ausführbares Paket auf einem Heim-NAS bzw. Laptop, ohne
+  verpflichtende Cloud-Dienste.
+- Daten liegen in einer lokalen SQL-Datenbank im Datenordner; Schemaänderungen nur über
+  versionierte Migrationen (keine automatische Schemaerzeugung im Betrieb).
+- Vor Updates wird automatisch gesichert; es gibt Backup und Wiederherstellung.
+- KI-Funktionen (z. B. Rezept-Erkennung aus Fotos) sind optional; ohne API-Key funktioniert
+  alles andere vollständig.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Begründung: Rezepte und Familiendaten bleiben zu Hause; das System muss ohne Fachwissen
+betreibbar und wiederherstellbar sein.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Handy-tauglich & einfach
+- Die Oberfläche funktioniert auf Handy (ab 360 px Breite) und Laptop gleichermaßen und ist
+  als App installierbar (PWA).
+- Rezepte und Einkaufsliste bleiben ohne Verbindung lesbar; Fehler zeigen eine verständliche
+  Meldung statt einer leeren Seite.
+- Sprache der Oberfläche: Deutsch (Englisch als Option); Texte sind kurz und alltagsnah.
+- Einfachheit vor Vollständigkeit (YAGNI): keine Funktion, Bibliothek oder Schicht ohne
+  konkrete User Story; zusätzliche Komplexität wird im Plan begründet.
+
+Begründung: Das Programm wird in der Küche und im Supermarkt am Handy benutzt, oft mit
+schlechtem Empfang.
+
+## Technische Rahmenbedingungen
+
+- Backend: Java 21+ mit Spring Boot, REST-API mit JSON, Spring Security.
+- Frontend: Angular (Standalone-Komponenten), ausgeliefert vom Backend als statische Dateien.
+- Datenbank: H2 im Dateimodus mit Flyway-Migrationen; SQL-Schema wird in `docs/` dokumentiert.
+- Build: Maven Wrapper (`mvnw`) bzw. `npm`; Ergebnis ist eine einzelne `.jar`.
+- Konfiguration nur über Umgebungsvariablen (z. B. `PORT`, `DATA_DIR`, `JWT_SECRET`,
+  `ANTHROPIC_API_KEY`).
+- Abweichungen vom Tech-Stack werden im jeweiligen `plan.md` begründet und hier nachgetragen.
+
+## Entwicklungsablauf & Qualität
+
+- Team: Fabian und Michael (SWP1). Gearbeitet wird auf Feature-Branches; `main` enthält nur
+  Stände mit grünem Build.
+- Jede Änderung an `main` läuft über einen Pull Request, den die jeweils andere Person prüft.
+- Spec-Kit-Artefakte (`spec.md`, `plan.md`, `tasks.md`) werden mit dem Code committet.
+- Pro Feature werden Benutzerhandbuch und API-Dokumentation aktualisiert.
+- Commit-Nachrichten beschreiben kurz *was* und *warum* (Deutsch).
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Diese Constitution hat Vorrang vor allen anderen Vorgaben im Projekt. Jeder Plan enthält
+  einen „Constitution Check“; Verstöße müssen dort begründet oder behoben werden.
+- Änderungen erfolgen über `/speckit-constitution`, als eigener Commit und mit Zustimmung
+  beider Teammitglieder.
+- Versionierung nach SemVer: MAJOR = Grundsatz entfernt oder grundlegend geändert,
+  MINOR = Grundsatz/Abschnitt neu oder wesentlich erweitert, PATCH = Klarstellungen.
+- Bei jedem Pull Request wird geprüft, ob die Grundsätze I–V eingehalten sind.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
