@@ -1,14 +1,16 @@
-import { Component, inject, signal } from '@angular/core';
+import { computed, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { formatIngredient } from '../core/recipe.format';
+import { scaleIngredient } from '../core/scaling';
 import { I18nService } from '../core/i18n.service';
 import { RecipeDetail, RecipeIngredient } from '../core/recipe.models';
 import { RecipeService } from '../core/recipe.service';
 import { ConfirmDialog } from '../shared/confirm-dialog';
 import { ProtectedImage } from '../shared/protected-image';
+import { ServingsControl } from '../shared/servings-control';
 
 /**
  * Detailansicht eines Rezepts (US2, FR-013/FR-014). Alle Angaben und Bilder; Bearbeiten und Löschen
@@ -16,7 +18,7 @@ import { ProtectedImage } from '../shared/protected-image';
  */
 @Component({
 	selector: 'app-recipe-detail-page',
-	imports: [RouterLink, ProtectedImage, ConfirmDialog],
+	imports: [RouterLink, ProtectedImage, ConfirmDialog, ServingsControl],
 	template: `
 		@if (loading()) {
 			<p class="status" role="status">{{ i18n.t('common.loading') }}</p>
@@ -52,6 +54,15 @@ import { ProtectedImage } from '../shared/protected-image';
 					· {{ i18n.t('recipe.creator', { name: r.creator.name }) }}
 				</p>
 
+				<div class="portion-tools">
+					<app-servings-control [value]="servings()" (valueChange)="servings.set($event)" />
+					<a class="button" data-testid="cook-link" [routerLink]="['/rezepte', r.id, 'kochen']"
+						[queryParams]="{ portionen: servings() }">{{ i18n.t('recipe.cook') }}</a>
+				</div>
+				@if (servings() !== r.servings) {
+					<p class="muted" role="status">{{ i18n.t('servings.adjusted', { count: servings() }) }}</p>
+				}
+
 				@if (r.description) {
 					<p class="description">{{ r.description }}</p>
 				}
@@ -67,7 +78,7 @@ import { ProtectedImage } from '../shared/protected-image';
 				<section>
 					<h2>{{ i18n.t('recipe.ingredients') }}</h2>
 					<ul class="ingredients">
-						@for (ingredient of r.ingredients; track $index) {
+						@for (ingredient of scaledIngredients(); track $index) {
 							<li>{{ line(ingredient) }}</li>
 						}
 					</ul>
@@ -154,6 +165,13 @@ import { ProtectedImage } from '../shared/protected-image';
 		.muted {
 			color: var(--color-muted);
 		}
+		.portion-tools {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 12px;
+			margin: 12px 0 4px;
+		}
 		.chips {
 			display: flex;
 			flex-wrap: wrap;
@@ -205,6 +223,15 @@ export class RecipeDetailPage {
 	readonly error = signal<string | null>(null);
 	readonly confirmOpen = signal(false);
 	readonly deleteError = signal<string | null>(null);
+	/** Gewählte Portionszahl; gilt nur für die Anzeige, das Rezept bleibt unverändert (FR-030). */
+	readonly servings = signal(0);
+	readonly scaledIngredients = computed(() => {
+		const r = this.recipe();
+		if (!r) {
+			return [];
+		}
+		return r.ingredients.map((ingredient) => scaleIngredient(ingredient, r.servings, this.servings()));
+	});
 
 	constructor() {
 		this.route.paramMap
@@ -226,6 +253,9 @@ export class RecipeDetailPage {
 			)
 			.subscribe((detail) => {
 				this.recipe.set(detail);
+				if (detail) {
+					this.servings.set(detail.servings);
+				}
 				this.loading.set(false);
 			});
 	}

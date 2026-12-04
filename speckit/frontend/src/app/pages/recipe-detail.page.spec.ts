@@ -32,13 +32,18 @@ function detail(canEdit: boolean): RecipeDetail {
 }
 
 describe('Rezept-Detailseite (US2)', () => {
-	let service: { getRecipe: ReturnType<typeof vi.fn>; deleteRecipe: ReturnType<typeof vi.fn> };
+	let service: {
+		getRecipe: ReturnType<typeof vi.fn>;
+		deleteRecipe: ReturnType<typeof vi.fn>;
+		updateRecipe: ReturnType<typeof vi.fn>;
+	};
 
 	beforeEach(() => {
 		localStorage.clear();
 		service = {
 			getRecipe: vi.fn(() => of(detail(true))),
 			deleteRecipe: vi.fn(() => of(null)),
+			updateRecipe: vi.fn(() => of(null)),
 		};
 		TestBed.configureTestingModule({
 			providers: [
@@ -110,5 +115,30 @@ describe('Rezept-Detailseite (US2)', () => {
 
 		expect(service.deleteRecipe).toHaveBeenCalledWith(5);
 		expect(navigate).toHaveBeenCalledWith('/rezepte');
+	});
+
+	it('rechnet die Mengen beim Ändern der Portionen um, ohne etwas zu speichern (US4 AC1/AC3)', async () => {
+		const harness = await open(false);
+		const text = (): string => (harness.fixture.nativeElement as HTMLElement).textContent ?? '';
+		expect(text()).toContain('200 g Mehl');
+
+		button(harness, '[data-testid="servings-plus"]')?.click();
+		harness.fixture.detectChanges();
+		button(harness, '[data-testid="servings-plus"]')?.click();
+		harness.fixture.detectChanges();
+
+		expect(text()).toContain('300 g Mehl');
+		expect(service.updateRecipe).not.toHaveBeenCalled();
+		expect(service.deleteRecipe).not.toHaveBeenCalled();
+	});
+
+	it('bietet „Kochen“ mit der gewählten Portionszahl an (US4 AC4)', async () => {
+		const harness = await open(false);
+		button(harness, '[data-testid="servings-plus"]')?.click();
+		harness.fixture.detectChanges();
+
+		const link = button(harness, '[data-testid="cook-link"]') as unknown as HTMLAnchorElement;
+		expect(link).not.toBeNull();
+		expect(link.getAttribute('href')).toBe('/rezepte/5/kochen?portionen=5');
 	});
 });

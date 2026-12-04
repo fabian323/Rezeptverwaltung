@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { CategoriesPage } from './pages/categories.page';
+import { CookPage } from './pages/cook.page';
 import { RecipeDetailPage } from './pages/recipe-detail.page';
 import { RecipeEditorPage } from './pages/recipe-editor.page';
 import { RecipesPage } from './pages/recipes.page';
@@ -17,7 +18,7 @@ export const routes: Routes = [
 	{ path: 'rezepte/neu', component: RecipeEditorPage },
 	{ path: 'rezepte/:id', component: RecipeDetailPage },
 	{ path: 'rezepte/:id/bearbeiten', component: RecipeEditorPage },
-	{ path: 'rezepte/:id/kochen', component: PlaceholderPage, data: { titleKey: 'nav.recipes' } },
+	{ path: 'rezepte/:id/kochen', component: CookPage },
 	{ path: 'einkaufsliste', component: PlaceholderPage, data: { titleKey: 'nav.shopping' } },
 	{ path: 'import', component: PlaceholderPage, data: { titleKey: 'nav.import' } },
 	{ path: 'einstellungen', component: PlaceholderPage, data: { titleKey: 'nav.settings' } },

@@ -166,15 +166,15 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T057 [P] [US4] Unit-Tests für Skalierung und Anzeige (200 g ×1,5; Bereich 2–3 ×2; mengenlos unverändert; Rundung 2 Stellen; ½/¼/⅓) in FE/core/scaling.spec.ts
-- [ ] T058 [P] [US4] Komponententest Portionsregler: 4 → 6 Portionen ändert angezeigte Mengen und löst keinen Speicheraufruf aus (US4 AC1/AC3) in FE/shared/servings-control.spec.ts
-- [ ] T059 [P] [US4] Komponententest Kochansicht: übernimmt gewählte Portionszahl, zeigt skalierte Zutaten, dann je einen Schritt mit Weiter/Zurück; fordert Wake-Lock an und läuft ohne Wake-Lock-Unterstützung fehlerfrei (US4 AC4) in FE/pages/cook.page.spec.ts
+- [X] T057 [P] [US4] Unit-Tests für Skalierung und Anzeige (200 g ×1,5; Bereich 2–3 ×2; mengenlos unverändert; Rundung 2 Stellen; ½/¼/⅓) in FE/core/scaling.spec.ts
+- [X] T058 [P] [US4] Komponententest Portionsregler: 4 → 6 Portionen ändert angezeigte Mengen und löst keinen Speicheraufruf aus (US4 AC1/AC3) in FE/shared/servings-control.spec.ts
+- [X] T059 [P] [US4] Komponententest Kochansicht: übernimmt gewählte Portionszahl, zeigt skalierte Zutaten, dann je einen Schritt mit Weiter/Zurück; fordert Wake-Lock an und läuft ohne Wake-Lock-Unterstützung fehlerfrei (US4 AC4) in FE/pages/cook.page.spec.ts
 
 ### Implementation for User Story 4
 
-- [ ] T060 [P] [US4] Skalierungs- und Formatierungsfunktionen (research.md R-08, Eingabe innerhalb data-model.md recipe.servings) in FE/core/scaling.ts
-- [ ] T061 [US4] Portionsregler (−/+ und Eingabe) in der Detailansicht, Mengen live umrechnen in FE/shared/servings-control.ts und FE/pages/recipe-detail.page.ts
-- [ ] T062 [US4] Kochansicht (US4 AC4): skalierte Zutaten, dann ein Schritt pro Bildschirm in großer Schrift mit Weiter/Zurück, Bildschirm bleibt an per Wake-Lock (falls unterstützt, bei Rückkehr in die App neu anfordern) in FE/pages/cook.page.ts
+- [X] T060 [P] [US4] Skalierungs- und Formatierungsfunktionen (research.md R-08, Eingabe innerhalb data-model.md recipe.servings) in FE/core/scaling.ts
+- [X] T061 [US4] Portionsregler (−/+ und Eingabe) in der Detailansicht, Mengen live umrechnen in FE/shared/servings-control.ts und FE/pages/recipe-detail.page.ts
+- [X] T062 [US4] Kochansicht (US4 AC4): skalierte Zutaten, dann ein Schritt pro Bildschirm in großer Schrift mit Weiter/Zurück, Bildschirm bleibt an per Wake-Lock (falls unterstützt, bei Rückkehr in die App neu anfordern) in FE/pages/cook.page.ts
 
 **Checkpoint**: Portionsrechner korrekt in Detail- und Kochansicht
 

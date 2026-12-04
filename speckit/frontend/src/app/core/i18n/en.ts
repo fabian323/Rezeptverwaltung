@@ -133,7 +133,20 @@ export const en: Record<TranslationKey, string> = {
   'bulk.deleted': '{count} recipes deleted.',
   'bulk.result': '{deleted} recipes deleted, {skipped} skipped (no permission or no longer present).',
 
+  'servings.decrease': 'One serving less',
+  'servings.increase': 'One serving more',
+  'servings.range': 'Please enter a whole number from 1 to 99.',
+  'servings.adjusted': 'Amounts converted for {count} servings. The saved recipe stays unchanged.',
+  'recipe.cook': 'Cook',
 
+  'cook.backToRecipe': 'Back to recipe',
+  'cook.servingsFor': 'For {count} servings',
+  'cook.ingredients': 'Ingredients',
+  'cook.stepOf': 'Step {no} of {total}',
+  'cook.prev': 'Back',
+  'cook.next': 'Next',
+  'cook.done': 'Done. Enjoy your meal!',
+  'cook.controls': 'Step navigation',
 
   'error.network': 'Server not reachable. Please check your connection and try again.',
   'error.unauthorized': 'Please sign in.',

@@ -131,7 +131,20 @@ export const de = {
   'bulk.deleted': '{count} Rezepte gelöscht.',
   'bulk.result': '{deleted} Rezepte gelöscht, {skipped} übersprungen (keine Berechtigung oder nicht mehr vorhanden).',
 
+  'servings.decrease': 'Eine Portion weniger',
+  'servings.increase': 'Eine Portion mehr',
+  'servings.range': 'Bitte eine ganze Zahl von 1 bis 99 eingeben.',
+  'servings.adjusted': 'Mengen für {count} Portionen umgerechnet. Das gespeicherte Rezept bleibt unverändert.',
+  'recipe.cook': 'Kochen',
 
+  'cook.backToRecipe': 'Zurück zum Rezept',
+  'cook.servingsFor': 'Für {count} Portionen',
+  'cook.ingredients': 'Zutaten',
+  'cook.stepOf': 'Schritt {no} von {total}',
+  'cook.prev': 'Zurück',
+  'cook.next': 'Weiter',
+  'cook.done': 'Fertig. Guten Appetit!',
+  'cook.controls': 'Schritte blättern',
 
   'error.network': 'Server nicht erreichbar. Bitte Verbindung prüfen und erneut versuchen.',
   'error.unauthorized': 'Bitte melden Sie sich an.',
