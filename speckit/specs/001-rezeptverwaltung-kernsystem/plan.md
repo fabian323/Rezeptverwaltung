@@ -63,6 +63,15 @@ Smartphone ab 360 px Breite; Rezepte/Einkaufsliste offline lesbar (Constitution 
 vermeidet einen zusätzlichen Server auf dem NAS; über JPA/Flyway ist ein Wechsel auf
 PostgreSQL/MariaDB nur eine Konfigurationsänderung (siehe research.md R-02).
 
+**Weitere bewusste Abweichungen vom Pflichtenheft-Datenmodell (7.2)**:
+- Rolle `MANDANT_ADMIN` heißt im Code `TENANT_ADMIN` (englische Bezeichner im gesamten Code);
+  Oberfläche zeigt „Mandantenadministrator“.
+- „Benutzername“ wird durch die E-Mail-Adresse ersetzt, weil Szenario S-6 die Anmeldung mit
+  E-Mail vorsieht; zusätzlich gibt es einen Anzeigenamen (`display_name`).
+- Neu gegenüber 7.2: Einladungscode am Mandanten (FR-007), Benutzer-Einstellungen Theme/Sprache
+  (FR-034/035), Vorschaubild am Rezeptbild (SC-003), Versionsfeld am Rezept (gleichzeitiges
+  Bearbeiten).
+
 **Re-Check nach Phase 1**: Datenmodell und Schnittstellen eingehalten – alle Tabellen außer
 `app_user` (Administrator) tragen `tenant_id`; alle Endpunkte außer Login/Registrierung/Health
 verlangen ein Token; keine neuen Abhängigkeiten außerhalb des Tech-Stacks. ✅
@@ -100,7 +109,7 @@ backend/
     │   ├── shopping/        # Einkaufsliste inkl. Zusammenfassung
     │   ├── exchange/        # PDF-Export, JSON-Import/-Export, OCR/KI-Entwurf
     │   ├── backup/          # tägliches Backup, Wiederherstellung
-    │   └── common/          # Fehlerformat, Validierung, Audit
+    │   └── common/          # Fehlerformat, Validierung
     ├── main/resources/
     │   ├── application.properties
     │   ├── db/migration/    # V1__schema.sql, V2__…
