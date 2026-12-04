@@ -11,6 +11,17 @@
 **Quelle**: Pflichtenheft Rezeptverwaltung V3.1 (06.11.2026, Fabian Plainer, Michael Plainer).
 Anforderungs-IDs des Pflichtenhefts (F-xx, S-x) stehen in Klammern zur Nachverfolgung.
 
+## Clarifications
+
+### Session 2026-12-04
+
+- Q: Registrierung neuer Personen – offen, per Einladungscode oder nur durch den Mandantenadministrator? → A: Nur mit Einladungscode des Mandanten (geklärt während `/speckit-specify`, siehe FR-007)
+- Q: Ab wie vielen Fehlversuchen wird die Anmeldung gesperrt, und wie lange? → A: 5 Fehlversuche je E-Mail oder 20 je IP-Adresse innerhalb von 15 Minuten → 15 Minuten gesperrt
+- Q: Wie lange bleibt man nach dem Anmelden angemeldet? → A: 30 Tage; eine Passwortänderung beendet alle älteren Anmeldungen sofort
+- Q: Was passiert mit den Rezepten eines gelöschten Benutzers? → A: Sie bleiben im Mandanten und gehen an den löschenden Mandantenadministrator über; die Einkaufsliste des Benutzers wird gelöscht
+- Q: Wann läuft die tägliche Sicherung und wie viele werden aufbewahrt? → A: Täglich um 03:00 Uhr, die letzten 14 Sicherungen bleiben; zusätzlich vor jedem Update
+- Q: Was ist am Smartphone ohne Verbindung möglich? → A: Nur Lesen (zuletzt geladene Rezepte und Einkaufsliste); Änderungen inkl. Abhaken sind gesperrt mit der Meldung „Nur mit Verbindung möglich“
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Anmelden und nur die Daten des eigenen Mandanten sehen (Priority: P1)
@@ -281,8 +292,10 @@ vergleichen, einen Fehler korrigieren und speichern.
 - Zwei Personen bearbeiten dasselbe Rezept gleichzeitig: Die zweite Speicherung wird erkannt und
   die Person informiert, statt Änderungen still zu überschreiben.
 - Der letzte Mandantenadministrator eines Mandanten kann nicht entfernt oder herabgestuft werden.
-- Verbindungsabbruch am Smartphone: verständliche Meldung statt leerer Seite; bereits geöffnete
-  Rezepte und die Einkaufsliste bleiben lesbar.
+- Verbindungsabbruch am Smartphone: verständliche Meldung statt leerer Seite; zuletzt geladene
+  Rezepte und die Einkaufsliste bleiben lesbar. Änderungen (auch Abhaken) sind offline nicht
+  möglich und zeigen „Nur mit Verbindung möglich“; nach dem Abmelden werden gespeicherte Daten
+  vom Gerät entfernt.
 - Bild-Upload über der Größengrenze oder in falschem Format wird mit Meldung abgelehnt.
 
 ## Requirements *(mandatory)*
@@ -298,20 +311,25 @@ vergleichen, einen Fehler korrigieren und speichern.
 - **FR-003**: Das System MUSS die Rollen Administrator, Mandantenadministrator und Benutzer
   unterscheiden und jede Aktion serverseitig anhand der Rolle und des Mandanten prüfen.
 - **FR-004**: Mandantenadministratoren MÜSSEN Benutzer ihres Mandanten anlegen, bearbeiten,
-  sperren und entfernen können, jedoch keine Benutzer anderer Mandanten.
+  sperren und entfernen können, jedoch keine Benutzer anderer Mandanten. Beim Entfernen bleiben
+  die Rezepte des Benutzers im Mandanten erhalten und gehen an den ausführenden
+  Mandantenadministrator über; die Einkaufsliste des Benutzers wird gelöscht.
 - **FR-005**: Benutzer MÜSSEN alle Rezepte ihres Mandanten sehen und eigene Rezepte bearbeiten und
   löschen können; Mandantenadministratoren dürfen alle Rezepte ihres Mandanten bearbeiten und
   löschen.
 - **FR-006**: Die Anmeldung MUSS mit E-Mail und Passwort erfolgen; Passwörter werden nur als
   gesalzener, nicht umkehrbarer Hash gespeichert; nach der Anmeldung bleibt die Sitzung ohne
-  serverseitigen Sitzungszustand gültig, bis sie abläuft oder der Benutzer sich abmeldet.
+  serverseitigen Sitzungszustand 30 Tage gültig, bis der Benutzer sich abmeldet oder sein Passwort
+  ändert (dann werden alle älteren Anmeldungen sofort ungültig); gesperrte Benutzer und
+  deaktivierte Mandanten verlieren den Zugriff sofort.
 - **FR-007**: Personen MÜSSEN sich selbst registrieren können, und zwar nur mit einem gültigen
   Einladungscode eines Mandanten; das neue Konto (Rolle Benutzer) gehört dann diesem Mandanten.
   Der Mandantenadministrator kann den Code anzeigen, erneuern (alter Code wird ungültig) und
   die Registrierung per Code abschalten. Ohne gültigen Code ist keine Registrierung möglich; die
   Fehlermeldung verrät nicht, welche Mandanten existieren.
-- **FR-008**: Nach mehreren aufeinanderfolgenden Fehlanmeldungen MUSS das System weitere Versuche
-  für dieses Konto vorübergehend blockieren.
+- **FR-008**: Nach 5 Fehlanmeldungen für dieselbe E-Mail oder 20 Fehlanmeldungen von derselben
+  IP-Adresse innerhalb von 15 Minuten MUSS das System weitere Versuche 15 Minuten lang mit einer
+  verständlichen Meldung blockieren; falsche Einladungscodes zählen für die IP-Grenze mit.
 
 **Rezepterfassung und -verwaltung (F-20, F-22, F-23)**
 
@@ -375,8 +393,9 @@ vergleichen, einen Fehler korrigieren und speichern.
 - **FR-050**: Alle Endbenutzerfunktionen MÜSSEN im Browser (Desktop, Tablet) und auf dem
   Smartphone mit touch-optimierter Oberfläche nutzbar sein; am Smartphone stehen Übersicht,
   Detailansicht zum Kochen, Portionsrechner und Einkaufsliste im schnellen Zugriff.
-- **FR-051**: Das System MUSS täglich automatisch Datensicherungen erstellen und ein dokumentiertes
-  Wiederherstellungsverfahren bieten.
+- **FR-051**: Das System MUSS täglich um 03:00 Uhr sowie vor jedem Update automatisch eine
+  Datensicherung (Daten und Bilder) erstellen, die letzten 14 Tagessicherungen aufbewahren und ein
+  dokumentiertes Wiederherstellungsverfahren bieten.
 - **FR-052**: Bei Fehlern (ungültige Eingaben, Verbindungsabbruch, fehlgeschlagene Erkennung) MUSS
   eine verständliche Meldung erscheinen und der Vorgang wiederholbar sein.
 - **FR-053**: Im Betrieb MUSS die Kommunikation zwischen Geräten und Server über HTTPS (TLS)
