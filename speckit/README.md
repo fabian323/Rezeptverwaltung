@@ -44,3 +44,20 @@ java -jar backend\target\rezeptverwaltung.jar
 ```
 
 Tests: `cd backend; .\mvnw.cmd test` und `cd frontend; npx ng test --watch=false`.
+
+## Dokumentation
+- [docs/Handbuch.md](docs/Handbuch.md) – Bedienung, Konfiguration, Betrieb
+- [docs/API.md](docs/API.md) – REST-API mit Umsetzungsstand
+- [docs/schema.sql](docs/schema.sql) – Datenbankschema (Kopie der Flyway-Migration)
+- Spezifikation, Plan und Aufgaben: [specs/001-rezeptverwaltung-kernsystem/](specs/001-rezeptverwaltung-kernsystem/)
+
+## Umsetzungsstand
+| Teil | Wer | Status |
+|---|---|---|
+| Setup, Grundlagen (Schema, Security, Mandantentrennung) | Fabian | ✅ |
+| US2 Rezepte, US3 Suche/Filter, US4 Portionen, US6 PDF | Fabian | ✅ |
+| US1 Anmeldung, US7 Mandanten, US8 Einstellungen, US5 Einkaufsliste | Michael | ⏳ |
+| US9/US10 (Ausbaustufe 2), Polish | gemeinsam | ⏳ |
+
+Hinweis: Ohne US1 gibt es noch keine Login-Seite; die Oberfläche ist daher erst nach Michaels Teil
+vollständig vorführbar. Die Funktionen sind über die automatischen Tests abgedeckt.
