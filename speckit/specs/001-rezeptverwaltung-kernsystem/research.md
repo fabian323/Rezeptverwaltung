@@ -86,12 +86,18 @@ Erfahrungswerte stammen auch aus dem Vorgängerprototyp im Repository (`../backe
   (mehr Low-Level-Code für Layout).
 
 ## R-11 Bilder
-- **Decision**: Upload JPEG/PNG/WebP bis 10 MB, max. 8 Bilder je Rezept; gespeichert als Datei
+- **Decision**: Upload JPEG/PNG bis 10 MB, max. 8 Bilder je Rezept; gespeichert als Datei
   `DATA_DIR/images/<tenantId>/<uuid>.<ext>`, Auslieferung nur über authentifizierten Endpunkt mit
-  Mandantenprüfung; Reihenfolge über `position`.
-- **Rationale**: Pflichtenheft 3.6.2 (Bilder referenziert in DB), hält die DB klein und das
-  Backup einfach (Ordner + DB).
-- **Alternatives considered**: BLOB in der DB (große Backups, langsame Übersicht).
+  Mandantenprüfung; Reihenfolge über `position`. Beim Upload wird mit Java ImageIO ein
+  Vorschaubild (längste Kante 400 px, JPEG ~85 %) erzeugt; die Übersicht lädt nur Vorschaubilder
+  mit `loading="lazy"`, das Original erst in der Detailansicht.
+- **Rationale**: Pflichtenheft 3.6.2 (Bilder referenziert in DB, geringer Datenbedarf am Handy),
+  hält die DB klein und das Backup einfach (Ordner + DB). Ohne Vorschaubilder würden 500 Kacheln
+  mit Originalen (bis 10 MB) SC-003 (≤ 1 s) sicher verfehlen. ImageIO kann JPEG/PNG ohne
+  Zusatzbibliothek lesen; WebP bräuchte eine Zusatzbibliothek und entfällt deshalb.
+- **Alternatives considered**: BLOB in der DB (große Backups, langsame Übersicht); Vorschaubilder
+  im Browser verkleinern (Original wird trotzdem übertragen); WebP mit TwelveMonkeys
+  (zusätzliche Abhängigkeit ohne User Story).
 
 ## R-12 Frontend, Smartphone-App, i18n, Theme
 - **Decision**: Angular 22 Standalone + Signals, eigenes kleines Übersetzungs-Service mit

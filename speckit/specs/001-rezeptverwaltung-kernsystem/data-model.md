@@ -103,8 +103,9 @@ Zuordnungen.
 |---|---|---|
 | id | BIGINT PK | |
 | recipe_id | BIGINT FK → recipe (ON DELETE CASCADE, Datei wird mitgelöscht) | |
-| file_ref | VARCHAR(200) | relativer Pfad `images/<tenantId>/<uuid>.<ext>` |
-| content_type | VARCHAR(40) | `image/jpeg` \| `image/png` \| `image/webp` |
+| file_ref | VARCHAR(200) | relativer Pfad `images/<tenantId>/<uuid>.<ext>` (Original) |
+| thumb_ref | VARCHAR(200) | relativer Pfad `images/<tenantId>/<uuid>_thumb.jpg`; Vorschaubild max. 400 px Kantenlänge, JPEG, beim Upload erzeugt |
+| content_type | VARCHAR(40) | `image/jpeg` \| `image/png` |
 | position | INT | 0 = Titelbild; max. 8 Bilder je Rezept |
 
 ## shopping_item (Einkaufslisteneintrag)
@@ -124,17 +125,6 @@ Zuordnungen.
 **Zusammenfassung**: Beim Hinzufügen wird ein offener Eintrag mit gleichem `name_key` + `unit`
 gesucht und `amount` addiert; sonst neuer Eintrag. Bezug zum Rezept wird nicht gespeichert
 (gelöschte Rezepte lassen die Liste unberührt).
-
-## audit_entry (Protokoll, optional für Administratoren)
-
-| Feld | Typ | Regeln |
-|---|---|---|
-| id | BIGINT PK | |
-| tenant_id | BIGINT | nullable (Systemereignisse) |
-| user_id | BIGINT | nullable |
-| action | VARCHAR(60) | z. B. `LOGIN_FAILED`, `TENANT_DISABLED`, `RECIPE_DELETED` |
-| detail | VARCHAR(500) | |
-| created_at | TIMESTAMP | |
 
 ## Indizes
 

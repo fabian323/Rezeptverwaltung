@@ -344,8 +344,8 @@ vergleichen, einen Fehler korrigieren und speichern.
   zusammengefasst.
 - **FR-032**: Einträge der Einkaufsliste MÜSSEN abgehakt, manuell ergänzt, gelöscht und die Liste
   geleert werden können; der Status bleibt gespeichert.
-- **FR-033**: Jeder Benutzer MUSS eine eigene Einkaufsliste haben, die nur er und niemand außerhalb
-  seines Mandanten sieht.
+- **FR-033**: Jeder Benutzer MUSS genau eine eigene Einkaufsliste haben, die ausschließlich dieser
+  Benutzer sieht und bearbeitet – auch andere Benutzer desselben Mandanten haben keinen Zugriff.
 - **FR-034**: Benutzer MÜSSEN zwischen Hell-, Dunkel- und Systemmodus wählen können; die Wahl gilt
   sofort und wird im Benutzerprofil gespeichert.
 - **FR-035**: Benutzer MÜSSEN die Oberflächensprache zwischen Deutsch und Englisch umschalten können;

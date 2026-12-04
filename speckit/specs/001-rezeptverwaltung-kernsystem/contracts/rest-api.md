@@ -80,7 +80,7 @@ Meldungen werden in der Sprache aus `Accept-Language` (de/en) geliefert.
 | `POST /recipes/{id}/images` | Ersteller oder TA | multipart `file` | `201 {id, url, position}`; 413/415 |
 | `PUT /recipes/{id}/images/order` | Ersteller oder TA | `{imageIds:[…]}` | `200` |
 | `DELETE /recipes/{id}/images/{imageId}` | Ersteller oder TA | – | `204` |
-| `GET /images/{imageId}` | U | – | Bilddatei (nur eigener Mandant) |
+| `GET /images/{imageId}?size=thumb\|full` | U | – | Bilddatei (nur eigener Mandant); `thumb` = Vorschaubild ≤ 400 px (Standard in Übersicht), `full` = Original; `Cache-Control: private, max-age=604800` |
 
 **RecipeInput**
 
@@ -95,7 +95,7 @@ Meldungen werden in der Sprache aus `Accept-Language` (de/en) geliefert.
 }
 ```
 
-**RecipeSummary**: `{id, title, prepMinutes, servings, categories:[{id,name}], imageUrl, creatorName, canEdit}`
+**RecipeSummary**: `{id, title, prepMinutes, servings, categories:[{id,name}], thumbUrl, creatorName, canEdit}` – `thumbUrl` zeigt auf das Vorschaubild (`?size=thumb`)
 **RecipeDetail**: RecipeInput + `{id, creator:{id,name}, images:[{id,url,position}], canEdit, createdAt, updatedAt}`
 
 ## Einkaufsliste (F-41)

@@ -100,7 +100,7 @@ backend/
     │   ├── shopping/        # Einkaufsliste inkl. Zusammenfassung
     │   ├── exchange/        # PDF-Export, JSON-Import/-Export, OCR/KI-Entwurf
     │   ├── backup/          # tägliches Backup, Wiederherstellung
-    │   └── common/          # Fehlerformat, Validierung, Audit
+    │   └── common/          # Fehlerformat, Validierung
     ├── main/resources/
     │   ├── application.properties
     │   ├── db/migration/    # V1__schema.sql, V2__…
