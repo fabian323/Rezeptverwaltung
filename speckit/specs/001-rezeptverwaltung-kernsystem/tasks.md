@@ -38,11 +38,11 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 **Purpose**: Projektgerüst für Backend und Frontend
 
-- [ ] T001 Spring-Boot-4.0.x-Projekt (Java 21, Maven Wrapper) mit Web, Security, Data JPA, Validation, Flyway, H2, OpenPDF anlegen in backend/pom.xml (groupId `at.htl`, artifactId `rezeptverwaltung`, finalName `rezeptverwaltung`)
-- [ ] T002 [P] Angular-22-Projekt (Standalone, Routing, Vitest) anlegen in frontend/ mit Proxy `/api` → `localhost:8080` in frontend/proxy.conf.json
-- [ ] T003 [P] Basis-Konfiguration (PORT, DATA_DIR, JWT_SECRET, ANTHROPIC_API_KEY, Multipart-Limit 20 MB für JSON-Import (Bilder werden fachlich auf 10 MB geprüft, siehe T043/T097), `ddl-auto=validate`, H2-Datei `${DATA_DIR}/rezepte`) in RES/application.properties
-- [ ] T004 [P] Root-.gitignore (data/, target/, node_modules/, dist/, *.log) und .editorconfig in .gitignore
-- [ ] T005 [P] Build-Skript, das das Angular-Build nach RES/static kopiert und die Jar baut, in build.ps1
+- [X] T001 Spring-Boot-4.0.x-Projekt (Java 21, Maven Wrapper) mit Web, Security, Data JPA, Validation, Flyway, H2, OpenPDF anlegen in backend/pom.xml (groupId `at.htl`, artifactId `rezeptverwaltung`, finalName `rezeptverwaltung`)
+- [X] T002 [P] Angular-22-Projekt (Standalone, Routing, Vitest) anlegen in frontend/ mit Proxy `/api` → `localhost:8080` in frontend/proxy.conf.json
+- [X] T003 [P] Basis-Konfiguration (PORT, DATA_DIR, JWT_SECRET, ANTHROPIC_API_KEY, Multipart-Limit 20 MB für JSON-Import (Bilder werden fachlich auf 10 MB geprüft, siehe T043/T097), `ddl-auto=validate`, H2-Datei `${DATA_DIR}/rezepte`) in RES/application.properties
+- [X] T004 [P] Root-.gitignore (data/, target/, node_modules/, dist/, *.log) und .editorconfig in .gitignore
+- [X] T005 [P] Build-Skript, das das Angular-Build nach RES/static kopiert und die Jar baut, in build.ps1
 
 ---
 
@@ -52,23 +52,23 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 Flyway-Migration mit allen Tabellen, Fremdschlüsseln und Indizes in RES/db/migration/V1__schema.sql gemäß data-model.md: tenant.name, tenant.status, tenant.invite_code, tenant.created_at; app_user.tenant_id, app_user.email, app_user.display_name, app_user.password_hash, app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at; recipe.tenant_id, recipe.creator_id, recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version; ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit; recipe_step.step_no, recipe_step.text; category.tenant_id, category.name; recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position; shopping_item.tenant_id, shopping_item.user_id, shopping_item.name, shopping_item.name_key, shopping_item.amount, shopping_item.unit, shopping_item.checked, shopping_item.created_at; Zeitstempel und Fremdschlüssel app_user.created_at, recipe.created_at, recipe.updated_at, ingredient.recipe_id, recipe_step.recipe_id, recipe_image.recipe_id (ON DELETE CASCADE)
-- [ ] T007 [P] Backup vor ausstehenden Migrationen (FlywayMigrationStrategy, Kopie nach `DATA_DIR/backups/pre-update/`) in BE/config/MigrationConfig.java
-- [ ] T008 [P] Entity `Tenant` + `TenantStatus` mit Feldern aus data-model.md tenant.name, tenant.status, tenant.invite_code, tenant.created_at in BE/tenant/Tenant.java und BE/tenant/TenantRepository.java
-- [ ] T009 [P] Entity `AppUser` + Enums `Role`, `UserStatus`, `Theme` gemäß data-model.md app_user.tenant_id, app_user.email (klein gespeichert), app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at in BE/user/AppUser.java und BE/user/AppUserRepository.java
-- [ ] T010 [P] Einheitliches Fehlerformat `{status,message,fields}` mit Mapping 400/401/403/404/409/413/415/429/503 laut contracts/rest-api.md in BE/common/ApiError.java und BE/common/GlobalExceptionHandler.java
-- [ ] T011 [P] Zweisprachige Fehlermeldungen (de/en über `Accept-Language`) in RES/messages.properties und RES/messages_en.properties
-- [ ] T012 JWT-Dienst (HS256, 30 Tage, Claims userId/tenantId/role/iatMs, Schlüssel aus JWT_SECRET oder `DATA_DIR/jwt.secret`) laut research.md R-03 in BE/security/JwtService.java
-- [ ] T013 Token-Filter, der Tokens mit `iatMs` < data-model.md app_user.password_changed_at sowie gesperrte Benutzer/deaktivierte Mandanten ablehnt, in BE/security/TokenFilter.java
-- [ ] T014 `CurrentUser` (userId, tenantId, role aus dem Token – einzige Quelle für den Mandanten, research.md R-05) in BE/security/CurrentUser.java
-- [ ] T015 SecurityConfig (stateless, BCrypt Stärke 10, Method Security, offene Pfade `/api/auth/login`, `/api/auth/register`, `/api/health`, statische Dateien) in BE/config/SecurityConfig.java
-- [ ] T016 [P] SPA-Weiterleitung (unbekannte Nicht-API-Pfade → index.html) und Health-Endpunkt in BE/config/WebConfig.java und BE/common/HealthController.java
-- [ ] T017 Startdaten: Administrator und zwei Demo-Mandanten mit je einem Mandantenadministrator und Benutzer, Zugangsdaten in der Konsole, in BE/config/DataInitializer.java
-- [ ] T018 [P] Test-Basis (`@SpringBootTest` mit H2 in-memory, MockMvc, Helfer zum Anmelden/Anlegen von Mandanten) in BT/TestSupport.java
-- [ ] T019 [P] API-Service mit Token-Interceptor und zentraler Fehlertext-Funktion (inkl. „Server nicht erreichbar“) in FE/core/api.service.ts und FE/core/auth.interceptor.ts
-- [ ] T020 [P] Übersetzungs-Service mit DE/EN-Wörterbüchern und Laufzeit-Umschaltung (research.md R-12) in FE/core/i18n.service.ts, FE/core/i18n/de.ts und FE/core/i18n/en.ts
-- [ ] T021 [P] Theme-Service (Hell/Dunkel/System über CSS-Variablen, `prefers-color-scheme`) in FE/core/theme.service.ts und frontend/src/styles.css
-- [ ] T022 App-Gerüst mit Kopfzeile (Mandant/Benutzer, Sprachwähler, Theme-Schalter), Navigation (Desktop-Seitenleiste, Handy-Leiste unten) und Routen in FE/app.ts und FE/app.routes.ts
+- [X] T006 Flyway-Migration mit allen Tabellen, Fremdschlüsseln und Indizes in RES/db/migration/V1__schema.sql gemäß data-model.md: tenant.name, tenant.status, tenant.invite_code, tenant.created_at; app_user.tenant_id, app_user.email, app_user.display_name, app_user.password_hash, app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at; recipe.tenant_id, recipe.creator_id, recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version; ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit; recipe_step.step_no, recipe_step.text; category.tenant_id, category.name; recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position; shopping_item.tenant_id, shopping_item.user_id, shopping_item.name, shopping_item.name_key, shopping_item.amount, shopping_item.unit, shopping_item.checked, shopping_item.created_at; Zeitstempel und Fremdschlüssel app_user.created_at, recipe.created_at, recipe.updated_at, ingredient.recipe_id, recipe_step.recipe_id, recipe_image.recipe_id (ON DELETE CASCADE)
+- [X] T007 [P] Backup vor ausstehenden Migrationen (FlywayMigrationStrategy, Kopie nach `DATA_DIR/backups/pre-update/`) in BE/config/MigrationConfig.java
+- [X] T008 [P] Entity `Tenant` + `TenantStatus` mit Feldern aus data-model.md tenant.name, tenant.status, tenant.invite_code, tenant.created_at in BE/tenant/Tenant.java und BE/tenant/TenantRepository.java
+- [X] T009 [P] Entity `AppUser` + Enums `Role`, `UserStatus`, `Theme` gemäß data-model.md app_user.tenant_id, app_user.email (klein gespeichert), app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at in BE/user/AppUser.java und BE/user/AppUserRepository.java
+- [X] T010 [P] Einheitliches Fehlerformat `{status,message,fields}` mit Mapping 400/401/403/404/409/413/415/429/503 laut contracts/rest-api.md in BE/common/ApiError.java und BE/common/GlobalExceptionHandler.java
+- [X] T011 [P] Zweisprachige Fehlermeldungen (de/en über `Accept-Language`) in RES/messages.properties und RES/messages_en.properties
+- [X] T012 JWT-Dienst (HS256, 30 Tage, Claims userId/tenantId/role/iatMs, Schlüssel aus JWT_SECRET oder `DATA_DIR/jwt.secret`) laut research.md R-03 in BE/security/JwtService.java
+- [X] T013 Token-Filter, der Tokens mit `iatMs` < data-model.md app_user.password_changed_at sowie gesperrte Benutzer/deaktivierte Mandanten ablehnt, in BE/security/TokenFilter.java
+- [X] T014 `CurrentUser` (userId, tenantId, role aus dem Token – einzige Quelle für den Mandanten, research.md R-05) in BE/security/CurrentUser.java
+- [X] T015 SecurityConfig (stateless, BCrypt Stärke 10, Method Security, offene Pfade `/api/auth/login`, `/api/auth/register`, `/api/health`, statische Dateien) in BE/config/SecurityConfig.java
+- [X] T016 [P] SPA-Weiterleitung (unbekannte Nicht-API-Pfade → index.html) und Health-Endpunkt in BE/config/WebConfig.java und BE/common/HealthController.java
+- [X] T017 Startdaten: Administrator und zwei Demo-Mandanten mit je einem Mandantenadministrator und Benutzer, Zugangsdaten in der Konsole, in BE/config/DataInitializer.java
+- [X] T018 [P] Test-Basis (`@SpringBootTest` mit H2 in-memory, MockMvc, Helfer zum Anmelden/Anlegen von Mandanten) in BT/TestSupport.java
+- [X] T019 [P] API-Service mit Token-Interceptor und zentraler Fehlertext-Funktion (inkl. „Server nicht erreichbar“) in FE/core/api.service.ts und FE/core/auth.interceptor.ts
+- [X] T020 [P] Übersetzungs-Service mit DE/EN-Wörterbüchern und Laufzeit-Umschaltung (research.md R-12) in FE/core/i18n.service.ts, FE/core/i18n/de.ts und FE/core/i18n/en.ts
+- [X] T021 [P] Theme-Service (Hell/Dunkel/System über CSS-Variablen, `prefers-color-scheme`) in FE/core/theme.service.ts und frontend/src/styles.css
+- [X] T022 App-Gerüst mit Kopfzeile (Mandant/Benutzer, Sprachwähler, Theme-Schalter), Navigation (Desktop-Seitenleiste, Handy-Leiste unten) und Routen in FE/app.ts und FE/app.routes.ts
 
 **Checkpoint**: Foundation ready – user story implementation can now begin
 
