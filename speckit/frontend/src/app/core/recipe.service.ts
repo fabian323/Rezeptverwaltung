@@ -1,12 +1,35 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
-import { Category, RecipeDetail, RecipeImage, RecipeInput } from './recipe.models';
+import {
+	BulkDeleteResult,
+	Category,
+	RecipeDetail,
+	RecipeFilters,
+	RecipeImage,
+	RecipeInput,
+	RecipeSummary,
+} from './recipe.models';
 
 /** Rezepte, Bilder und Kategorien über die API (T044/T045). Alle Pfade sind relativ zu /api. */
 @Injectable({ providedIn: 'root' })
 export class RecipeService {
 	private readonly api = inject(ApiService);
+
+	/** Übersicht mit Suche und Filtern (US3); die Suche läuft auf dem Server. */
+	searchRecipes(filters: RecipeFilters): Observable<RecipeSummary[]> {
+		return this.api.get<RecipeSummary[]>('recipes', {
+			q: filters.q.trim(),
+			categoryId: filters.categoryIds,
+			maxMinutes: filters.maxMinutes,
+			sort: filters.sort,
+		});
+	}
+
+	/** Mehrfachlöschen; die Antwort nennt gelöschte und übersprungene IDs. */
+	bulkDelete(ids: readonly number[]): Observable<BulkDeleteResult> {
+		return this.api.post<BulkDeleteResult>('recipes/bulk-delete', { ids });
+	}
 
 	getRecipe(id: number): Observable<RecipeDetail> {
 		return this.api.get<RecipeDetail>(`recipes/${id}`);

@@ -1,11 +1,12 @@
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { Component, effect, ElementRef, inject, input, signal } from '@angular/core';
 import { ApiService } from '../core/api.service';
 import { I18nService } from '../core/i18n.service';
 
 /**
  * Zeigt ein Bild des Servers. Die Anfrage läuft über den API-Service, damit das Token mitgeschickt wird;
  * angezeigt wird eine lokale Objekt-URL, die beim Wechsel oder Entfernen wieder freigegeben wird.
- * Lazy-Laden für Kacheln folgt mit US3 (T054).
+ * Mit „lazy“ wird erst geladen, wenn das Bild in die Nähe des Bildschirms kommt (IntersectionObserver);
+ * ohne Unterstützung wird sofort geladen.
  */
 @Component({
 	selector: 'app-protected-image',
@@ -51,11 +52,37 @@ export class ProtectedImage {
 	readonly src = input.required<string>();
 	readonly alt = input('');
 
+	/** Lazy-Laden für Kacheln und Listen: Bild wird erst aus der Nähe des sichtbaren Bereichs geladen. */
+	readonly lazy = input(false);
+
 	readonly objectUrl = signal<string | null>(null);
 	readonly failed = signal(false);
+	private readonly visible = signal(false);
+	private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
 	constructor() {
 		effect((onCleanup) => {
+			if (!this.lazy() || typeof IntersectionObserver === 'undefined') {
+				this.visible.set(true);
+				return;
+			}
+			const observer = new IntersectionObserver(
+				(entries) => {
+					if (entries.some((entry) => entry.isIntersecting)) {
+						this.visible.set(true);
+						observer.disconnect();
+					}
+				},
+				{ rootMargin: '200px' },
+			);
+			observer.observe(this.host.nativeElement);
+			onCleanup(() => observer.disconnect());
+		});
+
+		effect((onCleanup) => {
+			if (!this.visible()) {
+				return;
+			}
 			const path = this.src().replace(/^\/?api\//, '');
 			this.failed.set(false);
 			let url: string | null = null;

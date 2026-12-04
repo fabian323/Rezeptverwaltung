@@ -68,3 +68,27 @@ export interface Category {
 	readonly name: string;
 	readonly recipeCount: number;
 }
+
+/** Sortierung der Übersicht (contracts/rest-api.md, GET /recipes). */
+export type RecipeSort = 'title' | 'newest' | 'time';
+
+/** Suche und Filter der Übersicht. Kategorien sind UND-verknüpft. */
+export interface RecipeFilters {
+	readonly q: string;
+	readonly categoryIds: readonly number[];
+	readonly maxMinutes: number | null;
+	readonly sort: RecipeSort;
+}
+
+export const DEFAULT_RECIPE_FILTERS: RecipeFilters = { q: '', categoryIds: [], maxMinutes: null, sort: 'title' };
+
+/** Ob Suchbegriff, Kategorie oder Dauer gesetzt sind (die Sortierung zählt nicht als Filter). */
+export function hasActiveFilters(filters: RecipeFilters): boolean {
+	return filters.q.trim() !== '' || filters.categoryIds.length > 0 || filters.maxMinutes !== null;
+}
+
+/** Ergebnis des Mehrfachlöschens: gelöschte und übersprungene IDs. */
+export interface BulkDeleteResult {
+	readonly deleted: readonly number[];
+	readonly skipped: readonly number[];
+}

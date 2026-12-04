@@ -10,7 +10,10 @@ export interface ApiErrorBody {
 	fields: Record<string, string>;
 }
 
-export type QueryParams = Record<string, string | number | boolean | null | undefined>;
+export type QueryValue = string | number | boolean | null | undefined;
+
+/** Abfrageparameter; Listen werden als Wiederholung des Namens gesendet (z. B. categoryId=1&categoryId=2). */
+export type QueryParams = Record<string, QueryValue | readonly QueryValue[]>;
 
 /** Zentrale Schnittstelle zum Backend unter /api. Token und Sprache setzt der auth.interceptor. */
 @Injectable({ providedIn: 'root' })
@@ -92,8 +95,11 @@ function toHttpParams(params?: QueryParams): HttpParams {
 		return result;
 	}
 	for (const [name, value] of Object.entries(params)) {
-		if (value !== null && value !== undefined && value !== '') {
-			result = result.set(name, String(value));
+		const values: readonly QueryValue[] = Array.isArray(value) ? value : [value as QueryValue];
+		for (const item of values) {
+			if (item !== null && item !== undefined && item !== '') {
+				result = result.append(name, String(item));
+			}
 		}
 	}
 	return result;

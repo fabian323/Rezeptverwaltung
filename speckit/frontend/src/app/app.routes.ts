@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { CategoriesPage } from './pages/categories.page';
 import { RecipeDetailPage } from './pages/recipe-detail.page';
 import { RecipeEditorPage } from './pages/recipe-editor.page';
+import { RecipesPage } from './pages/recipes.page';
 import { PlaceholderPage } from './shared/placeholder.page';
 
 /**
@@ -12,7 +13,7 @@ export const routes: Routes = [
 	{ path: '', redirectTo: 'rezepte', pathMatch: 'full' },
 	{ path: 'login', component: PlaceholderPage, data: { titleKey: 'app.name' } },
 	{ path: 'registrieren', component: PlaceholderPage, data: { titleKey: 'app.name' } },
-	{ path: 'rezepte', component: PlaceholderPage, data: { titleKey: 'nav.recipes' } },
+	{ path: 'rezepte', component: RecipesPage },
 	{ path: 'rezepte/neu', component: RecipeEditorPage },
 	{ path: 'rezepte/:id', component: RecipeDetailPage },
 	{ path: 'rezepte/:id/bearbeiten', component: RecipeEditorPage },
