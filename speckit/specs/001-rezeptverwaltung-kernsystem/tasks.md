@@ -112,7 +112,7 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 - [X] T032 [P] [US2] Zutaten-Parser-Tests („1/2 TL Salz“, „2-3 Stk Zwiebel“, „Salz“, „200g Mehl“) in BT/recipe/IngredientParserTest.java
 - [X] T033 [US2] Rezept-, Kategorie- und Bild-Endpunkte in BT/TenantIsolationTest.java ergänzen
 - [X] T034 [P] [US2] Persistenztest mit Datei-Datenbank in einem Temp-Ordner: Rezept mit Bild speichern, Spring-Kontext schließen und neu starten, Rezept und Bilddatei unverändert (US2 AC3, SC-005) in BT/recipe/RecipePersistenceTest.java
-- [ ] T035 [P] [US2] Komponententests: Editor markiert fehlende Pflichtfelder und sendet nichts (US2 AC1); Detailseite löscht erst nach Bestätigung im Dialog (US2 AC4); ohne `canEdit` keine Bearbeiten/Löschen-Knöpfe (US2 AC5) in FE/pages/recipe-editor.page.spec.ts und FE/pages/recipe-detail.page.spec.ts
+- [X] T035 [P] [US2] Komponententests: Editor markiert fehlende Pflichtfelder und sendet nichts (US2 AC1); Detailseite löscht erst nach Bestätigung im Dialog (US2 AC4); ohne `canEdit` keine Bearbeiten/Löschen-Knöpfe (US2 AC5) in FE/pages/recipe-editor.page.spec.ts und FE/pages/recipe-detail.page.spec.ts
 
 ### Implementation for User Story 2
 
@@ -126,10 +126,10 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 - [X] T043 [US2] Bildspeicher unter `DATA_DIR/images/<tenantId>/` mit Typ-/Größenprüfung, Erzeugung des Vorschaubilds (data-model.md recipe_image.thumb_ref) und Löschen beider Dateien mit dem Rezept (research.md R-11) in BE/recipe/ImageStorageService.java
 - [X] T044 [US2] Endpunkte `GET/POST/PUT/DELETE /api/recipes…`, Bilder und `GET /api/images/{id}?size=thumb|full` (mit Cache-Header) laut contracts/rest-api.md in BE/recipe/RecipeController.java und BE/recipe/ImageController.java
 - [X] T045 [US2] Kategorien-Endpunkte (`GET` für U, Ändern nur TA) in BE/recipe/CategoryController.java
-- [ ] T046 [P] [US2] Rezept-Detailseite (alle Angaben, Bildergalerie, Bearbeiten/Löschen nur bei `canEdit`, Löschbestätigung) in FE/pages/recipe-detail.page.ts
-- [ ] T047 [P] [US2] Rezept-Editor (Pflichtfelder markiert, dynamische Zutaten-/Schrittzeilen, Kategorien, Bilder hochladen/sortieren, 409-Hinweis) in FE/pages/recipe-editor.page.ts
-- [ ] T048 [P] [US2] Bestätigungsdialog als gemeinsame Komponente in FE/shared/confirm-dialog.ts
-- [ ] T049 [US2] Kategorienverwaltung für TA in den Einstellungen in FE/pages/categories.page.ts
+- [X] T046 [P] [US2] Rezept-Detailseite (alle Angaben, Bildergalerie, Bearbeiten/Löschen nur bei `canEdit`, Löschbestätigung) in FE/pages/recipe-detail.page.ts
+- [X] T047 [P] [US2] Rezept-Editor (Pflichtfelder markiert, dynamische Zutaten-/Schrittzeilen, Kategorien, Bilder hochladen/sortieren, 409-Hinweis) in FE/pages/recipe-editor.page.ts
+- [X] T048 [P] [US2] Bestätigungsdialog als gemeinsame Komponente in FE/shared/confirm-dialog.ts
+- [X] T049 [US2] Kategorienverwaltung für TA in den Einstellungen in FE/pages/categories.page.ts
 
 **Checkpoint**: Rezepte können vollständig verwaltet werden und überstehen einen Neustart
 

@@ -45,6 +45,14 @@ export class ApiService {
 	}
 
 	/**
+	 * Binärdaten mit Token (z. B. Rezeptbilder). <img src> kann keinen Authorization-Header senden,
+	 * darum werden Bilder als Blob geladen und über eine Objekt-URL angezeigt.
+	 */
+	blob(path: string): Observable<Blob> {
+		return this.http.get(this.url(path), { responseType: 'blob' });
+	}
+
+	/**
 	 * Verständlicher Fehlertext für Anzeigen und Meldungen. Nutzt die (bereits übersetzte) Meldung
 	 * des Servers, sonst eine lokale Standardmeldung; ohne Verbindung eine klare Hinweismeldung.
 	 */
