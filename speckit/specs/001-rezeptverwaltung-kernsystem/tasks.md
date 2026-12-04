@@ -63,8 +63,8 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 - [ ] T014 `CurrentUser` (userId, tenantId, role aus dem Token – einzige Quelle für den Mandanten, research.md R-05) in BE/security/CurrentUser.java
 - [ ] T015 SecurityConfig (stateless, BCrypt Stärke 10, Method Security, offene Pfade `/api/auth/login`, `/api/auth/register`, `/api/health`, statische Dateien) in BE/config/SecurityConfig.java
 - [ ] T016 [P] SPA-Weiterleitung (unbekannte Nicht-API-Pfade → index.html) und Health-Endpunkt in BE/config/WebConfig.java und BE/common/HealthController.java
-- [ ] T017 Startdaten: Administrator und zwei Demo-Mandanten mit je einem Mandantenadministrator und Benutzer, Zugangsdaten in der Konsole, in BE/config/DataInitializer.java
-- [ ] T018 [P] Test-Basis (`@SpringBootTest` mit H2 in-memory, MockMvc, Helfer zum Anmelden/Anlegen von Mandanten) in BT/TestSupport.java
+- [ ] T017 Startdaten: Administrator und zwei Demo-Mandanten mit je einem Mandantenadministrator und Benutzer, Zugangsdaten in der Konsole; nur über TenantRepository/AppUserRepository (T008, T009) und BCrypt (T015), keine Service-Logik aus US7 (T076/T078), in BE/config/DataInitializer.java
+- [ ] T018 [P] Test-Basis (`@SpringBootTest` mit H2 in-memory, MockMvc, Helfer zum Anlegen von Mandanten und Benutzern über Repositories) in BT/TestSupport.java; der Login-Helfer wird erst mit T027 (US1) ergänzt
 - [ ] T019 [P] API-Service mit Token-Interceptor und zentraler Fehlertext-Funktion (inkl. „Server nicht erreichbar“) in FE/core/api.service.ts und FE/core/auth.interceptor.ts
 - [ ] T020 [P] Übersetzungs-Service mit DE/EN-Wörterbüchern und Laufzeit-Umschaltung (research.md R-12) in FE/core/i18n.service.ts, FE/core/i18n/de.ts und FE/core/i18n/en.ts
 - [ ] T021 [P] Theme-Service (Hell/Dunkel/System über CSS-Variablen, `prefers-color-scheme`) in FE/core/theme.service.ts und frontend/src/styles.css
@@ -188,7 +188,7 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T063 [P] [US5] Tests: 2× 200 g Mehl → 400 g; unterschiedliche Einheiten getrennt; Portionen berücksichtigt; abhaken bleibt; Liste anderer Benutzer unsichtbar; nach Rezeptlöschung bleibt Liste in BT/shopping/ShoppingControllerTest.java
+- [ ] T063 [P] [US5] Tests: 2× 200 g Mehl → 400 g; unterschiedliche Einheiten getrennt; Portionen berücksichtigt; abhaken bleibt; Liste anderer Benutzer unsichtbar; nach Rezeptlöschung bleibt Liste; Rezepte zu einer bestehenden Liste hinzufügen rechnet die Mengen ein (US5 AC4) in BT/shopping/ShoppingControllerTest.java
 - [ ] T064 [US5] Einkaufslisten-Endpunkte in BT/TenantIsolationTest.java ergänzen (auch fremder Benutzer im selben Mandanten → 404)
 
 ### Implementation for User Story 5
@@ -230,8 +230,8 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 7 ⚠️
 
-- [ ] T073 [P] [US7] Rollentests: U → 403 auf `/api/admin/**` und `/api/tenant/**`; TA → 403 auf `/api/admin/**`; letzter TA löschen/herabstufen → 409; TA von Mandant A erhält 404 bei GET/PUT/DELETE `/api/tenant/users/{id}` und Passwort-Reset für Benutzer von Mandant B (US7 AC3) in BT/RoleAccessTest.java
-- [ ] T074 [P] [US7] Mandanten-Tests: anlegen mit TA, umbenennen (Name doppelt → 409), deaktivieren → Login abgelehnt, Daten bleiben in BT/tenant/TenantAdminControllerTest.java
+- [ ] T073 [P] [US7] Rollentests: U → 403 auf `/api/admin/**` und `/api/tenant/**`; TA → 403 auf `/api/admin/**`; TA legt Benutzer an → Benutzer gehört zum Mandanten des TA (US7 AC2); letzter TA löschen/herabstufen → 409; TA von Mandant A erhält 404 bei GET/PUT/DELETE `/api/tenant/users/{id}` und Passwort-Reset für Benutzer von Mandant B (US7 AC3) in BT/RoleAccessTest.java
+- [ ] T074 [P] [US7] Mandanten-Tests: anlegen mit TA, umbenennen (Name doppelt → 409), deaktivieren → Login abgelehnt, Daten bleiben; neuer TA sieht leeren Mandanten (US7 AC1) in BT/tenant/TenantAdminControllerTest.java
 - [ ] T075 [P] [US7] Registrierungs-Tests: gültiger Code → Konto im richtigen Mandanten; ungültiger/erneuerter Code → neutrale 400; abgeschaltet → 400; E-Mail doppelt → 409; Code-Raten → 429 in BT/auth/RegistrationTest.java
 
 ### Implementation for User Story 7
