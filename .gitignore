@@ -23,3 +23,9 @@ nas-deploy/*.jar
 *.iml
 .DS_Store
 Thumbs.db
+
+# Alter Prototyp (lokal evtl. noch vorhanden, nicht mehr Teil des Repos)
+/backend/
+/frontend/
+/docs/
+/nas-deploy/
