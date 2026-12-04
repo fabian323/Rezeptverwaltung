@@ -31,7 +31,7 @@ Vorläufiger Standard bis zur Freigabe durch den Auftraggeber (Pflichtenheft Kap
 | `name` | title | Pflicht |
 | `description` | description | optional |
 | `recipeYield` | servings | erste Zahl; fehlt → 4 |
-| `totalTime` (oder `prepTime`+`cookTime`) | prepMinutes | ISO-8601-Dauer; fehlt oder ungültig → 30 Minuten und Hinweis in `warnings` |
+| `totalTime` (oder `prepTime`+`cookTime`) | prepMinutes | ISO-8601-Dauer; fehlt → Fehler |
 | `inLanguage` | language | `de`/`en`, sonst leer |
 | `recipeCategory` | Kategorien | fehlende Kategorien werden im Mandanten angelegt |
 | `recipeIngredient[]` | ingredients | Text → Menge/Bereich, Einheit, Name per Zutaten-Parser |
@@ -41,9 +41,7 @@ Vorläufiger Standard bis zur Freigabe durch den Auftraggeber (Pflichtenheft Kap
 ## Regeln
 
 - Import ist atomar: ist ein Rezept ungültig, wird nichts gespeichert; die Antwort listet
-  Rezeptindex und Grund. Ungültig sind nur Rezepte ohne `name`, ohne Zutaten oder ohne Schritte.
-- Fehlende optionale Werte werden ersetzt (Portionen → 4, Dauer → 30 min) und als `warnings`
-  (Rezeptindex + Hinweis) gemeldet, damit der Benutzer sie nachträglich korrigieren kann.
+  Rezeptindex und Grund.
 - Max. Dateigröße 20 MB, max. 500 Rezepte je Datei.
 - Importierte Rezepte gehören dem importierenden Benutzer und seinem Mandanten.
 - Export → Import ergibt identische Titel, Zutaten, Schritte, Dauer und Portionen (Spec US 9).

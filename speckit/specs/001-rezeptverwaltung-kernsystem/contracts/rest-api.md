@@ -80,7 +80,7 @@ Meldungen werden in der Sprache aus `Accept-Language` (de/en) geliefert.
 | `POST /recipes/{id}/images` | Ersteller oder TA | multipart `file` | `201 {id, url, position}`; 413/415 |
 | `PUT /recipes/{id}/images/order` | Ersteller oder TA | `{imageIds:[…]}` | `200` |
 | `DELETE /recipes/{id}/images/{imageId}` | Ersteller oder TA | – | `204` |
-| `GET /images/{imageId}?size=thumb\|full` | U | – | Bilddatei (nur eigener Mandant); `thumb` = Vorschaubild ≤ 400 px (Standard in Übersicht), `full` = Original; `Cache-Control: private, max-age=604800` |
+| `GET /images/{imageId}` | U | – | Bilddatei (nur eigener Mandant) |
 
 **RecipeInput**
 
@@ -95,7 +95,7 @@ Meldungen werden in der Sprache aus `Accept-Language` (de/en) geliefert.
 }
 ```
 
-**RecipeSummary**: `{id, title, prepMinutes, servings, categories:[{id,name}], thumbUrl, creatorName, canEdit}` – `thumbUrl` zeigt auf das Vorschaubild (`?size=thumb`)
+**RecipeSummary**: `{id, title, prepMinutes, servings, categories:[{id,name}], imageUrl, creatorName, canEdit}`
 **RecipeDetail**: RecipeInput + `{id, creator:{id,name}, images:[{id,url,position}], canEdit, createdAt, updatedAt}`
 
 ## Einkaufsliste (F-41)
@@ -115,7 +115,7 @@ Meldungen werden in der Sprache aus `Accept-Language` (de/en) geliefert.
 |---|---|---|---|
 | `POST /export/pdf` | U | `{recipeIds:[…], includeShoppingList: true, servings?: {id: n}}` | `200 application/pdf` |
 | `POST /export/json` *(Stufe 2)* | U | `{recipeIds:[…]}` | `200 application/ld+json` (siehe recipe-exchange.md) |
-| `POST /import/json` *(Stufe 2)* | U | multipart `file` | `200 {imported: n, warnings:[{index, message}]}`; 400 mit Fehlerliste, nichts gespeichert |
+| `POST /import/json` *(Stufe 2)* | U | multipart `file` | `200 {imported: n}`; 400 mit Fehlerliste, nichts gespeichert |
 | `POST /import/image` *(Stufe 2)* | U | multipart `file` (JPEG/PNG ≤ 10 MB) | `200 RecipeInput` (Entwurf, nicht gespeichert); 413/415/503 |
 | `GET /import/image/available` *(Stufe 2)* | U | – | `{available: bool}` |
 
@@ -124,4 +124,3 @@ Meldungen werden in der Sprache aus `Accept-Language` (de/en) geliefert.
 | Methode & Pfad | Rolle | Antwort |
 |---|---|---|
 | `GET /health` | – | `{status:"UP"}` |
-| `POST /admin/demo-data?tenantId=&recipes=500` | A, **nur Profil `dev`** | `201 {created: n}` – erzeugt Testrezepte für die Performance-Prüfung (SC-003/SC-004); im Normalbetrieb nicht vorhanden (404) |
