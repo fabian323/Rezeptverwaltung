@@ -1,0 +1,101 @@
+/* Globale Farben und Abstände. Alle Farben kommen aus CSS-Variablen, das Theme schaltet data-theme am <html>. */
+
+:root {
+  color-scheme: light;
+  --color-bg: #faf7f2;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f2ece3;
+  --color-text: #2b2118;
+  --color-muted: #6b5d50;
+  --color-primary: #a4482a;
+  --color-primary-text: #ffffff;
+  --color-border: #e3d9cc;
+  --color-danger: #b3261e;
+  --color-focus: #2f6f9f;
+  --radius: 12px;
+  --touch-target: 44px;
+  --space: 16px;
+  --sidebar-width: 220px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #1d1915;
+  --color-surface: #2a241f;
+  --color-surface-alt: #352d26;
+  --color-text: #f3ebe1;
+  --color-muted: #b7a897;
+  --color-primary: #e08a5f;
+  --color-primary-text: #1d1915;
+  --color-border: #4a4036;
+  --color-danger: #f2b8b5;
+  --color-focus: #8cc4ea;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  min-height: var(--touch-target);
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+button[aria-pressed='true'] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+select,
+input,
+textarea {
+  min-height: var(--touch-target);
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}

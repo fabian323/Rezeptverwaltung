@@ -38,11 +38,11 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 **Purpose**: Projektgerüst für Backend und Frontend
 
-- [ ] T001 Spring-Boot-4.0.x-Projekt (Java 21, Maven Wrapper) mit Web, Security, Data JPA, Validation, Flyway, H2, OpenPDF anlegen in backend/pom.xml (groupId `at.htl`, artifactId `rezeptverwaltung`, finalName `rezeptverwaltung`)
-- [ ] T002 [P] Angular-22-Projekt (Standalone, Routing, Vitest) anlegen in frontend/ mit Proxy `/api` → `localhost:8080` in frontend/proxy.conf.json
-- [ ] T003 [P] Basis-Konfiguration (PORT, DATA_DIR, JWT_SECRET, ANTHROPIC_API_KEY, Multipart-Limit 20 MB für JSON-Import (Bilder werden fachlich auf 10 MB geprüft, siehe T043/T097), `ddl-auto=validate`, H2-Datei `${DATA_DIR}/rezepte`) in RES/application.properties
-- [ ] T004 [P] Root-.gitignore (data/, target/, node_modules/, dist/, *.log) und .editorconfig in .gitignore
-- [ ] T005 [P] Build-Skript, das das Angular-Build nach RES/static kopiert und die Jar baut, in build.ps1
+- [X] T001 Spring-Boot-4.0.x-Projekt (Java 21, Maven Wrapper) mit Web, Security, Data JPA, Validation, Flyway, H2, OpenPDF anlegen in backend/pom.xml (groupId `at.htl`, artifactId `rezeptverwaltung`, finalName `rezeptverwaltung`)
+- [X] T002 [P] Angular-22-Projekt (Standalone, Routing, Vitest) anlegen in frontend/ mit Proxy `/api` → `localhost:8080` in frontend/proxy.conf.json
+- [X] T003 [P] Basis-Konfiguration (PORT, DATA_DIR, JWT_SECRET, ANTHROPIC_API_KEY, Multipart-Limit 20 MB für JSON-Import (Bilder werden fachlich auf 10 MB geprüft, siehe T043/T097), `ddl-auto=validate`, H2-Datei `${DATA_DIR}/rezepte`) in RES/application.properties
+- [X] T004 [P] Root-.gitignore (data/, target/, node_modules/, dist/, *.log) und .editorconfig in .gitignore
+- [X] T005 [P] Build-Skript, das das Angular-Build nach RES/static kopiert und die Jar baut, in build.ps1
 
 ---
 
@@ -52,23 +52,23 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 Flyway-Migration mit allen Tabellen, Fremdschlüsseln und Indizes in RES/db/migration/V1__schema.sql gemäß data-model.md: tenant.name, tenant.status, tenant.invite_code, tenant.created_at; app_user.tenant_id, app_user.email, app_user.display_name, app_user.password_hash, app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at; recipe.tenant_id, recipe.creator_id, recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version; ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit; recipe_step.step_no, recipe_step.text; category.tenant_id, category.name; recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position; shopping_item.tenant_id, shopping_item.user_id, shopping_item.name, shopping_item.name_key, shopping_item.amount, shopping_item.unit, shopping_item.checked, shopping_item.created_at; Zeitstempel und Fremdschlüssel app_user.created_at, recipe.created_at, recipe.updated_at, ingredient.recipe_id, recipe_step.recipe_id, recipe_image.recipe_id (ON DELETE CASCADE)
-- [ ] T007 [P] Backup vor ausstehenden Migrationen (FlywayMigrationStrategy, Kopie nach `DATA_DIR/backups/pre-update/`) in BE/config/MigrationConfig.java
-- [ ] T008 [P] Entity `Tenant` + `TenantStatus` mit Feldern aus data-model.md tenant.name, tenant.status, tenant.invite_code, tenant.created_at in BE/tenant/Tenant.java und BE/tenant/TenantRepository.java
-- [ ] T009 [P] Entity `AppUser` + Enums `Role`, `UserStatus`, `Theme` gemäß data-model.md app_user.tenant_id, app_user.email (klein gespeichert), app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at in BE/user/AppUser.java und BE/user/AppUserRepository.java
-- [ ] T010 [P] Einheitliches Fehlerformat `{status,message,fields}` mit Mapping 400/401/403/404/409/413/415/429/503 laut contracts/rest-api.md in BE/common/ApiError.java und BE/common/GlobalExceptionHandler.java
-- [ ] T011 [P] Zweisprachige Fehlermeldungen (de/en über `Accept-Language`) in RES/messages.properties und RES/messages_en.properties
-- [ ] T012 JWT-Dienst (HS256, 30 Tage, Claims userId/tenantId/role/iatMs, Schlüssel aus JWT_SECRET oder `DATA_DIR/jwt.secret`) laut research.md R-03 in BE/security/JwtService.java
-- [ ] T013 Token-Filter, der Tokens mit `iatMs` < data-model.md app_user.password_changed_at sowie gesperrte Benutzer/deaktivierte Mandanten ablehnt, in BE/security/TokenFilter.java
-- [ ] T014 `CurrentUser` (userId, tenantId, role aus dem Token – einzige Quelle für den Mandanten, research.md R-05) in BE/security/CurrentUser.java
-- [ ] T015 SecurityConfig (stateless, BCrypt Stärke 10, Method Security, offene Pfade `/api/auth/login`, `/api/auth/register`, `/api/health`, statische Dateien) in BE/config/SecurityConfig.java
-- [ ] T016 [P] SPA-Weiterleitung (unbekannte Nicht-API-Pfade → index.html) und Health-Endpunkt in BE/config/WebConfig.java und BE/common/HealthController.java
-- [ ] T017 Startdaten: Administrator und zwei Demo-Mandanten mit je einem Mandantenadministrator und Benutzer, Zugangsdaten in der Konsole, in BE/config/DataInitializer.java
-- [ ] T018 [P] Test-Basis (`@SpringBootTest` mit H2 in-memory, MockMvc, Helfer zum Anmelden/Anlegen von Mandanten) in BT/TestSupport.java
-- [ ] T019 [P] API-Service mit Token-Interceptor und zentraler Fehlertext-Funktion (inkl. „Server nicht erreichbar“) in FE/core/api.service.ts und FE/core/auth.interceptor.ts
-- [ ] T020 [P] Übersetzungs-Service mit DE/EN-Wörterbüchern und Laufzeit-Umschaltung (research.md R-12) in FE/core/i18n.service.ts, FE/core/i18n/de.ts und FE/core/i18n/en.ts
-- [ ] T021 [P] Theme-Service (Hell/Dunkel/System über CSS-Variablen, `prefers-color-scheme`) in FE/core/theme.service.ts und frontend/src/styles.css
-- [ ] T022 App-Gerüst mit Kopfzeile (Mandant/Benutzer, Sprachwähler, Theme-Schalter), Navigation (Desktop-Seitenleiste, Handy-Leiste unten) und Routen in FE/app.ts und FE/app.routes.ts
+- [X] T006 Flyway-Migration mit allen Tabellen, Fremdschlüsseln und Indizes in RES/db/migration/V1__schema.sql gemäß data-model.md: tenant.name, tenant.status, tenant.invite_code, tenant.created_at; app_user.tenant_id, app_user.email, app_user.display_name, app_user.password_hash, app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at; recipe.tenant_id, recipe.creator_id, recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version; ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit; recipe_step.step_no, recipe_step.text; category.tenant_id, category.name; recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position; shopping_item.tenant_id, shopping_item.user_id, shopping_item.name, shopping_item.name_key, shopping_item.amount, shopping_item.unit, shopping_item.checked, shopping_item.created_at; Zeitstempel und Fremdschlüssel app_user.created_at, recipe.created_at, recipe.updated_at, ingredient.recipe_id, recipe_step.recipe_id, recipe_image.recipe_id (ON DELETE CASCADE)
+- [X] T007 [P] Backup vor ausstehenden Migrationen (FlywayMigrationStrategy, Kopie nach `DATA_DIR/backups/pre-update/`) in BE/config/MigrationConfig.java
+- [X] T008 [P] Entity `Tenant` + `TenantStatus` mit Feldern aus data-model.md tenant.name, tenant.status, tenant.invite_code, tenant.created_at in BE/tenant/Tenant.java und BE/tenant/TenantRepository.java
+- [X] T009 [P] Entity `AppUser` + Enums `Role`, `UserStatus`, `Theme` gemäß data-model.md app_user.tenant_id, app_user.email (klein gespeichert), app_user.role, app_user.status, app_user.theme, app_user.language, app_user.password_changed_at in BE/user/AppUser.java und BE/user/AppUserRepository.java
+- [X] T010 [P] Einheitliches Fehlerformat `{status,message,fields}` mit Mapping 400/401/403/404/409/413/415/429/503 laut contracts/rest-api.md in BE/common/ApiError.java und BE/common/GlobalExceptionHandler.java
+- [X] T011 [P] Zweisprachige Fehlermeldungen (de/en über `Accept-Language`) in RES/messages.properties und RES/messages_en.properties
+- [X] T012 JWT-Dienst (HS256, 30 Tage, Claims userId/tenantId/role/iatMs, Schlüssel aus JWT_SECRET oder `DATA_DIR/jwt.secret`) laut research.md R-03 in BE/security/JwtService.java
+- [X] T013 Token-Filter, der Tokens mit `iatMs` < data-model.md app_user.password_changed_at sowie gesperrte Benutzer/deaktivierte Mandanten ablehnt, in BE/security/TokenFilter.java
+- [X] T014 `CurrentUser` (userId, tenantId, role aus dem Token – einzige Quelle für den Mandanten, research.md R-05) in BE/security/CurrentUser.java
+- [X] T015 SecurityConfig (stateless, BCrypt Stärke 10, Method Security, offene Pfade `/api/auth/login`, `/api/auth/register`, `/api/health`, statische Dateien) in BE/config/SecurityConfig.java
+- [X] T016 [P] SPA-Weiterleitung (unbekannte Nicht-API-Pfade → index.html) und Health-Endpunkt in BE/config/WebConfig.java und BE/common/HealthController.java
+- [X] T017 Startdaten: Administrator und zwei Demo-Mandanten mit je einem Mandantenadministrator und Benutzer, Zugangsdaten in der Konsole, in BE/config/DataInitializer.java
+- [X] T018 [P] Test-Basis (`@SpringBootTest` mit H2 in-memory, MockMvc, Helfer zum Anmelden/Anlegen von Mandanten) in BT/TestSupport.java
+- [X] T019 [P] API-Service mit Token-Interceptor und zentraler Fehlertext-Funktion (inkl. „Server nicht erreichbar“) in FE/core/api.service.ts und FE/core/auth.interceptor.ts
+- [X] T020 [P] Übersetzungs-Service mit DE/EN-Wörterbüchern und Laufzeit-Umschaltung (research.md R-12) in FE/core/i18n.service.ts, FE/core/i18n/de.ts und FE/core/i18n/en.ts
+- [X] T021 [P] Theme-Service (Hell/Dunkel/System über CSS-Variablen, `prefers-color-scheme`) in FE/core/theme.service.ts und frontend/src/styles.css
+- [X] T022 App-Gerüst mit Kopfzeile (Mandant/Benutzer, Sprachwähler, Theme-Schalter), Navigation (Desktop-Seitenleiste, Handy-Leiste unten) und Routen in FE/app.ts und FE/app.routes.ts
 
 **Checkpoint**: Foundation ready – user story implementation can now begin
 
@@ -107,29 +107,29 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T030 [P] [US2] Rezept-CRUD-Tests: Pflichtfelder fehlen → 400 mit `fields`; Anlegen; Lesen; Bearbeiten durch Ersteller und TA; Bearbeiten fremdes Rezept durch U → 403; veraltete Version → 409; Löschen in BT/recipe/RecipeControllerTest.java
-- [ ] T031 [P] [US2] Bild-Upload-Tests (JPEG/PNG ok, Vorschaubild mit längster Kante ≤ 400 px erzeugt, `?size=thumb` liefert Vorschau, 11 MB → 413, WebP/PDF → 415, Bild fremden Mandanten → 404, 9. Bild → 400) in BT/recipe/RecipeImageTest.java
-- [ ] T032 [P] [US2] Zutaten-Parser-Tests („1/2 TL Salz“, „2-3 Stk Zwiebel“, „Salz“, „200g Mehl“) in BT/recipe/IngredientParserTest.java
-- [ ] T033 [US2] Rezept-, Kategorie- und Bild-Endpunkte in BT/TenantIsolationTest.java ergänzen
-- [ ] T034 [P] [US2] Persistenztest mit Datei-Datenbank in einem Temp-Ordner: Rezept mit Bild speichern, Spring-Kontext schließen und neu starten, Rezept und Bilddatei unverändert (US2 AC3, SC-005) in BT/recipe/RecipePersistenceTest.java
-- [ ] T035 [P] [US2] Komponententests: Editor markiert fehlende Pflichtfelder und sendet nichts (US2 AC1); Detailseite löscht erst nach Bestätigung im Dialog (US2 AC4); ohne `canEdit` keine Bearbeiten/Löschen-Knöpfe (US2 AC5) in FE/pages/recipe-editor.page.spec.ts und FE/pages/recipe-detail.page.spec.ts
+- [X] T030 [P] [US2] Rezept-CRUD-Tests: Pflichtfelder fehlen → 400 mit `fields`; Anlegen; Lesen; Bearbeiten durch Ersteller und TA; Bearbeiten fremdes Rezept durch U → 403; veraltete Version → 409; Löschen in BT/recipe/RecipeControllerTest.java
+- [X] T031 [P] [US2] Bild-Upload-Tests (JPEG/PNG ok, Vorschaubild mit längster Kante ≤ 400 px erzeugt, `?size=thumb` liefert Vorschau, 11 MB → 413, WebP/PDF → 415, Bild fremden Mandanten → 404, 9. Bild → 400) in BT/recipe/RecipeImageTest.java
+- [X] T032 [P] [US2] Zutaten-Parser-Tests („1/2 TL Salz“, „2-3 Stk Zwiebel“, „Salz“, „200g Mehl“) in BT/recipe/IngredientParserTest.java
+- [X] T033 [US2] Rezept-, Kategorie- und Bild-Endpunkte in BT/TenantIsolationTest.java ergänzen
+- [X] T034 [P] [US2] Persistenztest mit Datei-Datenbank in einem Temp-Ordner: Rezept mit Bild speichern, Spring-Kontext schließen und neu starten, Rezept und Bilddatei unverändert (US2 AC3, SC-005) in BT/recipe/RecipePersistenceTest.java
+- [X] T035 [P] [US2] Komponententests: Editor markiert fehlende Pflichtfelder und sendet nichts (US2 AC1); Detailseite löscht erst nach Bestätigung im Dialog (US2 AC4); ohne `canEdit` keine Bearbeiten/Löschen-Knöpfe (US2 AC5) in FE/pages/recipe-editor.page.spec.ts und FE/pages/recipe-detail.page.spec.ts
 
 ### Implementation for User Story 2
 
-- [ ] T036 [P] [US2] Entities `Recipe`, `Ingredient`, `RecipeStep` mit optimistischer Sperre gemäß data-model.md recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version, recipe.creator_id, ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit, recipe_step.step_no, recipe_step.text in BE/recipe/Recipe.java, BE/recipe/Ingredient.java und BE/recipe/RecipeStep.java
-- [ ] T037 [P] [US2] Entity `Category` + Repository (nur mandantengebundene Methoden) gemäß data-model.md category.tenant_id, category.name in BE/recipe/Category.java und BE/recipe/CategoryRepository.java
-- [ ] T038 [P] [US2] Entity `RecipeImage` gemäß data-model.md recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position (zusätzlich: höchstens 8 je Rezept) in BE/recipe/RecipeImage.java
-- [ ] T039 [US2] `RecipeRepository` nur mit `...AndTenantId`-Methoden (research.md R-05) in BE/recipe/RecipeRepository.java
-- [ ] T040 [P] [US2] Zutaten-Parser (Bruch, Bereich, Einheit, Name) laut research.md R-08 in BE/recipe/IngredientParser.java
-- [ ] T041 [US2] DTOs `RecipeInput`, `RecipeSummary`, `RecipeDetail` mit Bean Validation (mind. 1 Zutat, 1 Schritt; Grenzen aus data-model.md recipe.title, recipe.prep_minutes, recipe.servings, ingredient.amount_max ≥ ingredient.amount) in BE/recipe/RecipeDtos.java
-- [ ] T042 [US2] `RecipeService` (Anlegen mit tenant/creator aus CurrentUser, Ändern/Löschen nur Ersteller oder TA, Versionsprüfung, Kategorien zuordnen) in BE/recipe/RecipeService.java
-- [ ] T043 [US2] Bildspeicher unter `DATA_DIR/images/<tenantId>/` mit Typ-/Größenprüfung, Erzeugung des Vorschaubilds (data-model.md recipe_image.thumb_ref) und Löschen beider Dateien mit dem Rezept (research.md R-11) in BE/recipe/ImageStorageService.java
-- [ ] T044 [US2] Endpunkte `GET/POST/PUT/DELETE /api/recipes…`, Bilder und `GET /api/images/{id}?size=thumb|full` (mit Cache-Header) laut contracts/rest-api.md in BE/recipe/RecipeController.java und BE/recipe/ImageController.java
-- [ ] T045 [US2] Kategorien-Endpunkte (`GET` für U, Ändern nur TA) in BE/recipe/CategoryController.java
-- [ ] T046 [P] [US2] Rezept-Detailseite (alle Angaben, Bildergalerie, Bearbeiten/Löschen nur bei `canEdit`, Löschbestätigung) in FE/pages/recipe-detail.page.ts
-- [ ] T047 [P] [US2] Rezept-Editor (Pflichtfelder markiert, dynamische Zutaten-/Schrittzeilen, Kategorien, Bilder hochladen/sortieren, 409-Hinweis) in FE/pages/recipe-editor.page.ts
-- [ ] T048 [P] [US2] Bestätigungsdialog als gemeinsame Komponente in FE/shared/confirm-dialog.ts
-- [ ] T049 [US2] Kategorienverwaltung für TA in den Einstellungen in FE/pages/categories.page.ts
+- [X] T036 [P] [US2] Entities `Recipe`, `Ingredient`, `RecipeStep` mit optimistischer Sperre gemäß data-model.md recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version, recipe.creator_id, ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit, recipe_step.step_no, recipe_step.text in BE/recipe/Recipe.java, BE/recipe/Ingredient.java und BE/recipe/RecipeStep.java
+- [X] T037 [P] [US2] Entity `Category` + Repository (nur mandantengebundene Methoden) gemäß data-model.md category.tenant_id, category.name in BE/recipe/Category.java und BE/recipe/CategoryRepository.java
+- [X] T038 [P] [US2] Entity `RecipeImage` gemäß data-model.md recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position (zusätzlich: höchstens 8 je Rezept) in BE/recipe/RecipeImage.java
+- [X] T039 [US2] `RecipeRepository` nur mit `...AndTenantId`-Methoden (research.md R-05) in BE/recipe/RecipeRepository.java
+- [X] T040 [P] [US2] Zutaten-Parser (Bruch, Bereich, Einheit, Name) laut research.md R-08 in BE/recipe/IngredientParser.java
+- [X] T041 [US2] DTOs `RecipeInput`, `RecipeSummary`, `RecipeDetail` mit Bean Validation (mind. 1 Zutat, 1 Schritt; Grenzen aus data-model.md recipe.title, recipe.prep_minutes, recipe.servings, ingredient.amount_max ≥ ingredient.amount) in BE/recipe/RecipeDtos.java
+- [X] T042 [US2] `RecipeService` (Anlegen mit tenant/creator aus CurrentUser, Ändern/Löschen nur Ersteller oder TA, Versionsprüfung, Kategorien zuordnen) in BE/recipe/RecipeService.java
+- [X] T043 [US2] Bildspeicher unter `DATA_DIR/images/<tenantId>/` mit Typ-/Größenprüfung, Erzeugung des Vorschaubilds (data-model.md recipe_image.thumb_ref) und Löschen beider Dateien mit dem Rezept (research.md R-11) in BE/recipe/ImageStorageService.java
+- [X] T044 [US2] Endpunkte `GET/POST/PUT/DELETE /api/recipes…`, Bilder und `GET /api/images/{id}?size=thumb|full` (mit Cache-Header) laut contracts/rest-api.md in BE/recipe/RecipeController.java und BE/recipe/ImageController.java
+- [X] T045 [US2] Kategorien-Endpunkte (`GET` für U, Ändern nur TA) in BE/recipe/CategoryController.java
+- [X] T046 [P] [US2] Rezept-Detailseite (alle Angaben, Bildergalerie, Bearbeiten/Löschen nur bei `canEdit`, Löschbestätigung) in FE/pages/recipe-detail.page.ts
+- [X] T047 [P] [US2] Rezept-Editor (Pflichtfelder markiert, dynamische Zutaten-/Schrittzeilen, Kategorien, Bilder hochladen/sortieren, 409-Hinweis) in FE/pages/recipe-editor.page.ts
+- [X] T048 [P] [US2] Bestätigungsdialog als gemeinsame Komponente in FE/shared/confirm-dialog.ts
+- [X] T049 [US2] Kategorienverwaltung für TA in den Einstellungen in FE/pages/categories.page.ts
 
 **Checkpoint**: Rezepte können vollständig verwaltet werden und überstehen einen Neustart
 
@@ -143,16 +143,16 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T050 [P] [US3] Suchtests: Teilwort in Titel/Beschreibung/Zutat/Schritt, Groß-/Kleinschreibung, Kategorie UND maxMinutes UND q, keine Treffer, Mehrfachlöschen mit `skipped` in BT/recipe/RecipeSearchTest.java
-- [ ] T051 [P] [US3] Komponententest Übersicht: Umschalten Kachel/Liste zeigt dieselben Rezepte (US3 AC1); Eingabe löst Suche ohne Taste aus (US3 AC2); keine Treffer → Hinweis „Keine Rezepte gefunden“ und Filter-Zurücksetzen (US3 AC4) in FE/pages/recipes.page.spec.ts
+- [X] T050 [P] [US3] Suchtests: Teilwort in Titel/Beschreibung/Zutat/Schritt, Groß-/Kleinschreibung, Kategorie UND maxMinutes UND q, keine Treffer, Mehrfachlöschen mit `skipped` in BT/recipe/RecipeSearchTest.java
+- [X] T051 [P] [US3] Komponententest Übersicht: Umschalten Kachel/Liste zeigt dieselben Rezepte (US3 AC1); Eingabe löst Suche ohne Taste aus (US3 AC2); keine Treffer → Hinweis „Keine Rezepte gefunden“ und Filter-Zurücksetzen (US3 AC4) in FE/pages/recipes.page.spec.ts
 
 ### Implementation for User Story 3
 
-- [ ] T052 [US3] Such-/Filterabfrage (JPQL `LOWER LIKE`, DISTINCT, Kategorien UND, `maxMinutes`, Sortierung) laut research.md R-07 in BE/recipe/RecipeSearchRepository.java
-- [ ] T053 [US3] `GET /api/recipes?q&categoryId&maxMinutes&sort` und `POST /api/recipes/bulk-delete` in BE/recipe/RecipeController.java
-- [ ] T054 [P] [US3] Rezeptkachel und Listenzeile mit Auswahl-Checkbox, Vorschaubild über `thumbUrl` mit `loading="lazy"` in FE/shared/recipe-card.ts und FE/shared/recipe-row.ts
-- [ ] T055 [P] [US3] Filterleiste (Suchfeld mit 250 ms Debounce, Kategorie-Chips, max. Dauer, Zurücksetzen) in FE/shared/filter-bar.ts
-- [ ] T056 [US3] Übersichtsseite (Kachel/Liste umschaltbar, „Keine Rezepte gefunden“, Mehrfachauswahl-Leiste: Löschen, PDF, Einkaufsliste) in FE/pages/recipes.page.ts
+- [X] T052 [US3] Such-/Filterabfrage (JPQL `LOWER LIKE`, DISTINCT, Kategorien UND, `maxMinutes`, Sortierung) laut research.md R-07 in BE/recipe/RecipeSearchRepository.java
+- [X] T053 [US3] `GET /api/recipes?q&categoryId&maxMinutes&sort` und `POST /api/recipes/bulk-delete` in BE/recipe/RecipeController.java
+- [X] T054 [P] [US3] Rezeptkachel und Listenzeile mit Auswahl-Checkbox, Vorschaubild über `thumbUrl` mit `loading="lazy"` in FE/shared/recipe-card.ts und FE/shared/recipe-row.ts
+- [X] T055 [P] [US3] Filterleiste (Suchfeld mit 250 ms Debounce, Kategorie-Chips, max. Dauer, Zurücksetzen) in FE/shared/filter-bar.ts
+- [X] T056 [US3] Übersichtsseite (Kachel/Liste umschaltbar, „Keine Rezepte gefunden“, Mehrfachauswahl-Leiste: Löschen, PDF, Einkaufsliste) in FE/pages/recipes.page.ts
 
 **Checkpoint**: Rezepte lassen sich schnell finden; Mehrfachauswahl steht für US5/US6 bereit
 
@@ -166,15 +166,15 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T057 [P] [US4] Unit-Tests für Skalierung und Anzeige (200 g ×1,5; Bereich 2–3 ×2; mengenlos unverändert; Rundung 2 Stellen; ½/¼/⅓) in FE/core/scaling.spec.ts
-- [ ] T058 [P] [US4] Komponententest Portionsregler: 4 → 6 Portionen ändert angezeigte Mengen und löst keinen Speicheraufruf aus (US4 AC1/AC3) in FE/shared/servings-control.spec.ts
-- [ ] T059 [P] [US4] Komponententest Kochansicht: übernimmt gewählte Portionszahl, zeigt skalierte Zutaten, dann je einen Schritt mit Weiter/Zurück; fordert Wake-Lock an und läuft ohne Wake-Lock-Unterstützung fehlerfrei (US4 AC4) in FE/pages/cook.page.spec.ts
+- [X] T057 [P] [US4] Unit-Tests für Skalierung und Anzeige (200 g ×1,5; Bereich 2–3 ×2; mengenlos unverändert; Rundung 2 Stellen; ½/¼/⅓) in FE/core/scaling.spec.ts
+- [X] T058 [P] [US4] Komponententest Portionsregler: 4 → 6 Portionen ändert angezeigte Mengen und löst keinen Speicheraufruf aus (US4 AC1/AC3) in FE/shared/servings-control.spec.ts
+- [X] T059 [P] [US4] Komponententest Kochansicht: übernimmt gewählte Portionszahl, zeigt skalierte Zutaten, dann je einen Schritt mit Weiter/Zurück; fordert Wake-Lock an und läuft ohne Wake-Lock-Unterstützung fehlerfrei (US4 AC4) in FE/pages/cook.page.spec.ts
 
 ### Implementation for User Story 4
 
-- [ ] T060 [P] [US4] Skalierungs- und Formatierungsfunktionen (research.md R-08, Eingabe innerhalb data-model.md recipe.servings) in FE/core/scaling.ts
-- [ ] T061 [US4] Portionsregler (−/+ und Eingabe) in der Detailansicht, Mengen live umrechnen in FE/shared/servings-control.ts und FE/pages/recipe-detail.page.ts
-- [ ] T062 [US4] Kochansicht (US4 AC4): skalierte Zutaten, dann ein Schritt pro Bildschirm in großer Schrift mit Weiter/Zurück, Bildschirm bleibt an per Wake-Lock (falls unterstützt, bei Rückkehr in die App neu anfordern) in FE/pages/cook.page.ts
+- [X] T060 [P] [US4] Skalierungs- und Formatierungsfunktionen (research.md R-08, Eingabe innerhalb data-model.md recipe.servings) in FE/core/scaling.ts
+- [X] T061 [US4] Portionsregler (−/+ und Eingabe) in der Detailansicht, Mengen live umrechnen in FE/shared/servings-control.ts und FE/pages/recipe-detail.page.ts
+- [X] T062 [US4] Kochansicht (US4 AC4): skalierte Zutaten, dann ein Schritt pro Bildschirm in großer Schrift mit Weiter/Zurück, Bildschirm bleibt an per Wake-Lock (falls unterstützt, bei Rückkehr in die App neu anfordern) in FE/pages/cook.page.ts
 
 **Checkpoint**: Portionsrechner korrekt in Detail- und Kochansicht
 
@@ -210,13 +210,13 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T069 [P] [US6] PDF-Tests: Content-Type, Seitenzahl > 0, Text enthält Titel/Zutaten/Schritte, mit/ohne Einkaufsliste, fremde Rezept-ID → 404 in BT/exchange/PdfExportTest.java
+- [X] T069 [P] [US6] PDF-Tests: Content-Type, Seitenzahl > 0, Text enthält Titel/Zutaten/Schritte, mit/ohne Einkaufsliste, fremde Rezept-ID → 404 in BT/exchange/PdfExportTest.java
 
 ### Implementation for User Story 6
 
-- [ ] T070 [US6] PDF-Erzeugung mit OpenPDF (Titelbild, Portionen, Dauer, Zutaten skaliert, Schritte, optionale zusammengefasste Einkaufsliste über ShoppingService-Logik ohne Speichern) laut research.md R-10 in BE/exchange/PdfExportService.java
-- [ ] T071 [US6] `POST /api/export/pdf` in BE/exchange/ExportController.java
-- [ ] T072 [US6] PDF-Export aus Detailansicht und Mehrfachauswahl mit Option „Einkaufsliste mitdrucken“ (Standard an, gespeichert pro Gerät) in FE/shared/pdf-export-dialog.ts
+- [X] T070 [US6] PDF-Erzeugung mit OpenPDF (Titelbild, Portionen, Dauer, Zutaten skaliert, Schritte, optionale zusammengefasste Einkaufsliste über ShoppingService-Logik ohne Speichern) laut research.md R-10 in BE/exchange/PdfExportService.java
+- [X] T071 [US6] `POST /api/export/pdf` in BE/exchange/ExportController.java
+- [X] T072 [US6] PDF-Export aus Detailansicht und Mehrfachauswahl mit Option „Einkaufsliste mitdrucken“ (Standard an, gespeichert pro Gerät) in FE/shared/pdf-export-dialog.ts
 
 **Checkpoint**: Abnahmefunktion PDF erfüllt
 

@@ -1,0 +1,40 @@
+<div class="shell">
+	<header class="topbar">
+		<a class="brand" routerLink="/rezepte">{{ i18n.t('app.name') }}</a>
+		<p class="who">{{ whoLabel() }}</p>
+		<div class="controls">
+			<div class="group" role="group" [attr.aria-label]="i18n.t('header.language')">
+				@for (option of languageOptions; track option.code) {
+					<button type="button"
+						[attr.aria-pressed]="i18n.language() === option.code"
+						(click)="i18n.setLanguage(option.code)">{{ i18n.t(option.labelKey) }}</button>
+				}
+			</div>
+			<label class="theme">
+				<span class="visually-hidden">{{ i18n.t('header.theme') }}</span>
+				<select [value]="theme.mode()" (change)="onThemeChange($event)">
+					@for (option of themeOptions; track option.mode) {
+						<option [value]="option.mode">{{ i18n.t(option.labelKey) }}</option>
+					}
+				</select>
+			</label>
+		</div>
+	</header>
+
+	<div class="layout">
+		<nav class="sidebar" [attr.aria-label]="i18n.t('nav.main')">
+			@for (item of navItems; track item.path) {
+				<a [routerLink]="item.path" routerLinkActive="active">{{ i18n.t(item.labelKey) }}</a>
+			}
+		</nav>
+		<main class="content">
+			<router-outlet />
+		</main>
+	</div>
+
+	<nav class="bottombar" [attr.aria-label]="i18n.t('nav.main')">
+		@for (item of navItems; track item.path) {
+			<a [routerLink]="item.path" routerLinkActive="active">{{ i18n.t(item.labelKey) }}</a>
+		}
+	</nav>
+</div>
