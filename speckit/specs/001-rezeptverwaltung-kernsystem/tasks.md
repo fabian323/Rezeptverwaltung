@@ -107,25 +107,25 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T030 [P] [US2] Rezept-CRUD-Tests: Pflichtfelder fehlen → 400 mit `fields`; Anlegen; Lesen; Bearbeiten durch Ersteller und TA; Bearbeiten fremdes Rezept durch U → 403; veraltete Version → 409; Löschen in BT/recipe/RecipeControllerTest.java
-- [ ] T031 [P] [US2] Bild-Upload-Tests (JPEG/PNG ok, Vorschaubild mit längster Kante ≤ 400 px erzeugt, `?size=thumb` liefert Vorschau, 11 MB → 413, WebP/PDF → 415, Bild fremden Mandanten → 404, 9. Bild → 400) in BT/recipe/RecipeImageTest.java
-- [ ] T032 [P] [US2] Zutaten-Parser-Tests („1/2 TL Salz“, „2-3 Stk Zwiebel“, „Salz“, „200g Mehl“) in BT/recipe/IngredientParserTest.java
-- [ ] T033 [US2] Rezept-, Kategorie- und Bild-Endpunkte in BT/TenantIsolationTest.java ergänzen
-- [ ] T034 [P] [US2] Persistenztest mit Datei-Datenbank in einem Temp-Ordner: Rezept mit Bild speichern, Spring-Kontext schließen und neu starten, Rezept und Bilddatei unverändert (US2 AC3, SC-005) in BT/recipe/RecipePersistenceTest.java
+- [X] T030 [P] [US2] Rezept-CRUD-Tests: Pflichtfelder fehlen → 400 mit `fields`; Anlegen; Lesen; Bearbeiten durch Ersteller und TA; Bearbeiten fremdes Rezept durch U → 403; veraltete Version → 409; Löschen in BT/recipe/RecipeControllerTest.java
+- [X] T031 [P] [US2] Bild-Upload-Tests (JPEG/PNG ok, Vorschaubild mit längster Kante ≤ 400 px erzeugt, `?size=thumb` liefert Vorschau, 11 MB → 413, WebP/PDF → 415, Bild fremden Mandanten → 404, 9. Bild → 400) in BT/recipe/RecipeImageTest.java
+- [X] T032 [P] [US2] Zutaten-Parser-Tests („1/2 TL Salz“, „2-3 Stk Zwiebel“, „Salz“, „200g Mehl“) in BT/recipe/IngredientParserTest.java
+- [X] T033 [US2] Rezept-, Kategorie- und Bild-Endpunkte in BT/TenantIsolationTest.java ergänzen
+- [X] T034 [P] [US2] Persistenztest mit Datei-Datenbank in einem Temp-Ordner: Rezept mit Bild speichern, Spring-Kontext schließen und neu starten, Rezept und Bilddatei unverändert (US2 AC3, SC-005) in BT/recipe/RecipePersistenceTest.java
 - [ ] T035 [P] [US2] Komponententests: Editor markiert fehlende Pflichtfelder und sendet nichts (US2 AC1); Detailseite löscht erst nach Bestätigung im Dialog (US2 AC4); ohne `canEdit` keine Bearbeiten/Löschen-Knöpfe (US2 AC5) in FE/pages/recipe-editor.page.spec.ts und FE/pages/recipe-detail.page.spec.ts
 
 ### Implementation for User Story 2
 
-- [ ] T036 [P] [US2] Entities `Recipe`, `Ingredient`, `RecipeStep` mit optimistischer Sperre gemäß data-model.md recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version, recipe.creator_id, ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit, recipe_step.step_no, recipe_step.text in BE/recipe/Recipe.java, BE/recipe/Ingredient.java und BE/recipe/RecipeStep.java
-- [ ] T037 [P] [US2] Entity `Category` + Repository (nur mandantengebundene Methoden) gemäß data-model.md category.tenant_id, category.name in BE/recipe/Category.java und BE/recipe/CategoryRepository.java
-- [ ] T038 [P] [US2] Entity `RecipeImage` gemäß data-model.md recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position (zusätzlich: höchstens 8 je Rezept) in BE/recipe/RecipeImage.java
-- [ ] T039 [US2] `RecipeRepository` nur mit `...AndTenantId`-Methoden (research.md R-05) in BE/recipe/RecipeRepository.java
-- [ ] T040 [P] [US2] Zutaten-Parser (Bruch, Bereich, Einheit, Name) laut research.md R-08 in BE/recipe/IngredientParser.java
-- [ ] T041 [US2] DTOs `RecipeInput`, `RecipeSummary`, `RecipeDetail` mit Bean Validation (mind. 1 Zutat, 1 Schritt; Grenzen aus data-model.md recipe.title, recipe.prep_minutes, recipe.servings, ingredient.amount_max ≥ ingredient.amount) in BE/recipe/RecipeDtos.java
-- [ ] T042 [US2] `RecipeService` (Anlegen mit tenant/creator aus CurrentUser, Ändern/Löschen nur Ersteller oder TA, Versionsprüfung, Kategorien zuordnen) in BE/recipe/RecipeService.java
-- [ ] T043 [US2] Bildspeicher unter `DATA_DIR/images/<tenantId>/` mit Typ-/Größenprüfung, Erzeugung des Vorschaubilds (data-model.md recipe_image.thumb_ref) und Löschen beider Dateien mit dem Rezept (research.md R-11) in BE/recipe/ImageStorageService.java
-- [ ] T044 [US2] Endpunkte `GET/POST/PUT/DELETE /api/recipes…`, Bilder und `GET /api/images/{id}?size=thumb|full` (mit Cache-Header) laut contracts/rest-api.md in BE/recipe/RecipeController.java und BE/recipe/ImageController.java
-- [ ] T045 [US2] Kategorien-Endpunkte (`GET` für U, Ändern nur TA) in BE/recipe/CategoryController.java
+- [X] T036 [P] [US2] Entities `Recipe`, `Ingredient`, `RecipeStep` mit optimistischer Sperre gemäß data-model.md recipe.title, recipe.description, recipe.prep_minutes, recipe.servings, recipe.language, recipe.version, recipe.creator_id, ingredient.position, ingredient.name, ingredient.amount, ingredient.amount_max, ingredient.unit, recipe_step.step_no, recipe_step.text in BE/recipe/Recipe.java, BE/recipe/Ingredient.java und BE/recipe/RecipeStep.java
+- [X] T037 [P] [US2] Entity `Category` + Repository (nur mandantengebundene Methoden) gemäß data-model.md category.tenant_id, category.name in BE/recipe/Category.java und BE/recipe/CategoryRepository.java
+- [X] T038 [P] [US2] Entity `RecipeImage` gemäß data-model.md recipe_image.file_ref, recipe_image.thumb_ref, recipe_image.content_type, recipe_image.position (zusätzlich: höchstens 8 je Rezept) in BE/recipe/RecipeImage.java
+- [X] T039 [US2] `RecipeRepository` nur mit `...AndTenantId`-Methoden (research.md R-05) in BE/recipe/RecipeRepository.java
+- [X] T040 [P] [US2] Zutaten-Parser (Bruch, Bereich, Einheit, Name) laut research.md R-08 in BE/recipe/IngredientParser.java
+- [X] T041 [US2] DTOs `RecipeInput`, `RecipeSummary`, `RecipeDetail` mit Bean Validation (mind. 1 Zutat, 1 Schritt; Grenzen aus data-model.md recipe.title, recipe.prep_minutes, recipe.servings, ingredient.amount_max ≥ ingredient.amount) in BE/recipe/RecipeDtos.java
+- [X] T042 [US2] `RecipeService` (Anlegen mit tenant/creator aus CurrentUser, Ändern/Löschen nur Ersteller oder TA, Versionsprüfung, Kategorien zuordnen) in BE/recipe/RecipeService.java
+- [X] T043 [US2] Bildspeicher unter `DATA_DIR/images/<tenantId>/` mit Typ-/Größenprüfung, Erzeugung des Vorschaubilds (data-model.md recipe_image.thumb_ref) und Löschen beider Dateien mit dem Rezept (research.md R-11) in BE/recipe/ImageStorageService.java
+- [X] T044 [US2] Endpunkte `GET/POST/PUT/DELETE /api/recipes…`, Bilder und `GET /api/images/{id}?size=thumb|full` (mit Cache-Header) laut contracts/rest-api.md in BE/recipe/RecipeController.java und BE/recipe/ImageController.java
+- [X] T045 [US2] Kategorien-Endpunkte (`GET` für U, Ändern nur TA) in BE/recipe/CategoryController.java
 - [ ] T046 [P] [US2] Rezept-Detailseite (alle Angaben, Bildergalerie, Bearbeiten/Löschen nur bei `canEdit`, Löschbestätigung) in FE/pages/recipe-detail.page.ts
 - [ ] T047 [P] [US2] Rezept-Editor (Pflichtfelder markiert, dynamische Zutaten-/Schrittzeilen, Kategorien, Bilder hochladen/sortieren, 409-Hinweis) in FE/pages/recipe-editor.page.ts
 - [ ] T048 [P] [US2] Bestätigungsdialog als gemeinsame Komponente in FE/shared/confirm-dialog.ts
