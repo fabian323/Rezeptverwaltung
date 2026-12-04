@@ -4,6 +4,7 @@ import { ApiService } from './api.service';
 import {
 	BulkDeleteResult,
 	Category,
+	PdfExportRequest,
 	RecipeDetail,
 	RecipeFilters,
 	RecipeImage,
@@ -29,6 +30,11 @@ export class RecipeService {
 	/** Mehrfachlöschen; die Antwort nennt gelöschte und übersprungene IDs. */
 	bulkDelete(ids: readonly number[]): Observable<BulkDeleteResult> {
 		return this.api.post<BulkDeleteResult>('recipes/bulk-delete', { ids });
+	}
+
+	/** PDF mit den gewählten Rezepten (FR-040); die Antwort ist die Datei, nicht JSON. */
+	exportPdf(request: PdfExportRequest): Observable<Blob> {
+		return this.api.postBlob('export/pdf', request);
 	}
 
 	getRecipe(id: number): Observable<RecipeDetail> {

@@ -136,6 +136,14 @@ export const de = {
   'servings.range': 'Bitte eine ganze Zahl von 1 bis 99 eingeben.',
   'servings.adjusted': 'Mengen für {count} Portionen umgerechnet. Das gespeicherte Rezept bleibt unverändert.',
   'recipe.cook': 'Kochen',
+  'recipe.pdf': 'Als PDF',
+
+  'pdf.title': 'Als PDF exportieren',
+  'pdf.count': 'Im PDF: {count} Rezept(e)',
+  'pdf.shoppingList': 'Einkaufsliste mitdrucken',
+  'pdf.shoppingListHint': 'Die Zutaten aller Rezepte werden zusammengefasst am Ende angehängt.',
+  'pdf.create': 'PDF erstellen',
+  'pdf.creating': 'PDF wird erstellt …',
 
   'cook.backToRecipe': 'Zurück zum Rezept',
   'cook.servingsFor': 'Für {count} Portionen',

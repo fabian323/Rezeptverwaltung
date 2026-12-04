@@ -139,7 +139,7 @@ describe('Rezeptübersicht (US3)', () => {
 		expect(input.value).toBe('');
 	});
 
-	it('Mehrfachauswahl: Löschen erst nach Bestätigung, PDF und Einkaufsliste sind noch deaktiviert', async () => {
+	it('Mehrfachauswahl: Löschen erst nach Bestätigung, PDF aktiv, Einkaufsliste noch deaktiviert', async () => {
 		const harness = await open();
 		const checkbox = all(harness, 'select-recipe')[0] as HTMLInputElement;
 
@@ -147,8 +147,13 @@ describe('Rezeptübersicht (US3)', () => {
 		harness.fixture.detectChanges();
 
 		expect(root(harness).textContent).toContain('1 ausgewählt');
-		expect((one(harness, 'bulk-pdf') as HTMLButtonElement).disabled).toBe(true);
+		expect((one(harness, 'bulk-pdf') as HTMLButtonElement).disabled).toBe(false);
 		expect((one(harness, 'bulk-shopping') as HTMLButtonElement).disabled).toBe(true);
+
+		press(harness, 'bulk-pdf');
+		expect(one(harness, 'pdf-dialog')).not.toBeNull();
+		press(harness, 'pdf-cancel');
+		expect(one(harness, 'pdf-dialog')).toBeNull();
 
 		press(harness, 'bulk-delete');
 		expect(one(harness, 'confirm-ok')).not.toBeNull();

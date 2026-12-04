@@ -9,6 +9,7 @@ import { I18nService } from '../core/i18n.service';
 import { RecipeDetail, RecipeIngredient } from '../core/recipe.models';
 import { RecipeService } from '../core/recipe.service';
 import { ConfirmDialog } from '../shared/confirm-dialog';
+import { PdfExportDialog } from '../shared/pdf-export-dialog';
 import { ProtectedImage } from '../shared/protected-image';
 import { ServingsControl } from '../shared/servings-control';
 
@@ -18,7 +19,7 @@ import { ServingsControl } from '../shared/servings-control';
  */
 @Component({
 	selector: 'app-recipe-detail-page',
-	imports: [RouterLink, ProtectedImage, ConfirmDialog, ServingsControl],
+	imports: [RouterLink, ProtectedImage, ConfirmDialog, ServingsControl, PdfExportDialog],
 	template: `
 		@if (loading()) {
 			<p class="status" role="status">{{ i18n.t('common.loading') }}</p>
@@ -58,6 +59,9 @@ import { ServingsControl } from '../shared/servings-control';
 					<app-servings-control [value]="servings()" (valueChange)="servings.set($event)" />
 					<a class="button" data-testid="cook-link" [routerLink]="['/rezepte', r.id, 'kochen']"
 						[queryParams]="{ portionen: servings() }">{{ i18n.t('recipe.cook') }}</a>
+					<button type="button" data-testid="pdf-button" (click)="pdfOpen.set(true)">
+						{{ i18n.t('recipe.pdf') }}
+					</button>
 				</div>
 				@if (servings() !== r.servings) {
 					<p class="muted" role="status">{{ i18n.t('servings.adjusted', { count: servings() }) }}</p>
@@ -108,6 +112,10 @@ import { ServingsControl } from '../shared/servings-control';
 					}
 				</section>
 			</article>
+		}
+
+		@if (pdfOpen() && recipe(); as r) {
+			<app-pdf-export-dialog [recipeIds]="[r.id]" [servings]="pdfServings()" (closed)="pdfOpen.set(false)" />
 		}
 
 		<app-confirm-dialog
@@ -222,6 +230,7 @@ export class RecipeDetailPage {
 	readonly loading = signal(true);
 	readonly error = signal<string | null>(null);
 	readonly confirmOpen = signal(false);
+	readonly pdfOpen = signal(false);
 	readonly deleteError = signal<string | null>(null);
 	/** Gewählte Portionszahl; gilt nur für die Anzeige, das Rezept bleibt unverändert (FR-030). */
 	readonly servings = signal(0);
@@ -259,6 +268,12 @@ export class RecipeDetailPage {
 				this.loading.set(false);
 			});
 	}
+
+	/** Portionszahl für den PDF-Export: dieselbe Zahl, die die Anzeige nutzt. */
+	readonly pdfServings = computed(() => {
+		const r = this.recipe();
+		return r ? { [r.id]: this.servings() } : null;
+	});
 
 	line(ingredient: RecipeIngredient): string {
 		return formatIngredient(ingredient, this.i18n.language());

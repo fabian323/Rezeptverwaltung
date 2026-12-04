@@ -92,3 +92,10 @@ export interface BulkDeleteResult {
 	readonly deleted: readonly number[];
 	readonly skipped: readonly number[];
 }
+
+/** Anfrage für den PDF-Export (POST /api/export/pdf). servings: gewünschte Portionszahl je Rezept-ID. */
+export interface PdfExportRequest {
+	readonly recipeIds: readonly number[];
+	readonly includeShoppingList: boolean;
+	readonly servings?: Readonly<Record<number, number>>;
+}

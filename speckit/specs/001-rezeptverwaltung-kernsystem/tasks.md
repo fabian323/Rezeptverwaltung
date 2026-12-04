@@ -210,13 +210,13 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T069 [P] [US6] PDF-Tests: Content-Type, Seitenzahl > 0, Text enthält Titel/Zutaten/Schritte, mit/ohne Einkaufsliste, fremde Rezept-ID → 404 in BT/exchange/PdfExportTest.java
+- [X] T069 [P] [US6] PDF-Tests: Content-Type, Seitenzahl > 0, Text enthält Titel/Zutaten/Schritte, mit/ohne Einkaufsliste, fremde Rezept-ID → 404 in BT/exchange/PdfExportTest.java
 
 ### Implementation for User Story 6
 
-- [ ] T070 [US6] PDF-Erzeugung mit OpenPDF (Titelbild, Portionen, Dauer, Zutaten skaliert, Schritte, optionale zusammengefasste Einkaufsliste über ShoppingService-Logik ohne Speichern) laut research.md R-10 in BE/exchange/PdfExportService.java
-- [ ] T071 [US6] `POST /api/export/pdf` in BE/exchange/ExportController.java
-- [ ] T072 [US6] PDF-Export aus Detailansicht und Mehrfachauswahl mit Option „Einkaufsliste mitdrucken“ (Standard an, gespeichert pro Gerät) in FE/shared/pdf-export-dialog.ts
+- [X] T070 [US6] PDF-Erzeugung mit OpenPDF (Titelbild, Portionen, Dauer, Zutaten skaliert, Schritte, optionale zusammengefasste Einkaufsliste über ShoppingService-Logik ohne Speichern) laut research.md R-10 in BE/exchange/PdfExportService.java
+- [X] T071 [US6] `POST /api/export/pdf` in BE/exchange/ExportController.java
+- [X] T072 [US6] PDF-Export aus Detailansicht und Mehrfachauswahl mit Option „Einkaufsliste mitdrucken“ (Standard an, gespeichert pro Gerät) in FE/shared/pdf-export-dialog.ts
 
 **Checkpoint**: Abnahmefunktion PDF erfüllt
 

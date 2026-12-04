@@ -15,6 +15,7 @@ import {
 import { RecipeService } from '../core/recipe.service';
 import { ConfirmDialog } from '../shared/confirm-dialog';
 import { FilterBar } from '../shared/filter-bar';
+import { PdfExportDialog } from '../shared/pdf-export-dialog';
 import { RecipeCard } from '../shared/recipe-card';
 import { RecipeRow } from '../shared/recipe-row';
 
@@ -25,12 +26,12 @@ type SearchResult = { readonly ok: true; readonly list: RecipeSummary[] } | { re
 
 /**
  * Rezeptübersicht (US3, FR-015, T056): Kacheln oder Liste, Suche und Filter, Mehrfachauswahl mit Löschen
- * nach Bestätigung. PDF und Einkaufsliste sind als Platzhalter sichtbar und folgen mit US5/US6.
+ * nach Bestätigung sowie PDF-Export der Auswahl (US6). Die Einkaufsliste folgt mit US5.
  * Auswahl bleibt nur für Rezepte erhalten, die in der aktuellen Trefferliste stehen.
  */
 @Component({
 	selector: 'app-recipes-page',
-	imports: [RouterLink, FilterBar, RecipeCard, RecipeRow, ConfirmDialog],
+	imports: [RouterLink, FilterBar, RecipeCard, RecipeRow, ConfirmDialog, PdfExportDialog],
 	template: `
 		<section class="overview">
 			<header class="head">
@@ -99,8 +100,8 @@ type SearchResult = { readonly ok: true; readonly list: RecipeSummary[] } | { re
 					<span data-testid="selection-count">{{ i18n.t('bulk.selected', { count: selectionCount() }) }}</span>
 					<button type="button" class="danger" data-testid="bulk-delete" [disabled]="busy()"
 						(click)="confirmOpen.set(true)">{{ i18n.t('common.delete') }}</button>
-					<button type="button" data-testid="bulk-pdf" disabled
-						[attr.title]="i18n.t('bulk.comingSoon')">{{ i18n.t('bulk.pdf') }}</button>
+					<button type="button" data-testid="bulk-pdf" [disabled]="busy()"
+						(click)="pdfOpen.set(true)">{{ i18n.t('bulk.pdf') }}</button>
 					<button type="button" data-testid="bulk-shopping" disabled
 						[attr.title]="i18n.t('bulk.comingSoon')">{{ i18n.t('nav.shopping') }}</button>
 					<button type="button" data-testid="bulk-clear" (click)="clearSelection()">
@@ -109,6 +110,10 @@ type SearchResult = { readonly ok: true; readonly list: RecipeSummary[] } | { re
 				</div>
 			}
 		</section>
+
+		@if (pdfOpen()) {
+			<app-pdf-export-dialog [recipeIds]="selectedIds()" (closed)="pdfOpen.set(false)" />
+		}
 
 		<app-confirm-dialog
 			[open]="confirmOpen()"
@@ -243,6 +248,8 @@ export class RecipesPage {
 	readonly error = signal<string | null>(null);
 	readonly selected = signal<ReadonlySet<number>>(new Set());
 	readonly selectionCount = computed(() => this.selected().size);
+	readonly selectedIds = computed(() => [...this.selected()]);
+	readonly pdfOpen = signal(false);
 	readonly hasFilters = computed(() => hasActiveFilters(this.filters()));
 	readonly confirmOpen = signal(false);
 	readonly busy = signal(false);

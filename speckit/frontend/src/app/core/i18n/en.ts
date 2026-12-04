@@ -138,6 +138,14 @@ export const en: Record<TranslationKey, string> = {
   'servings.range': 'Please enter a whole number from 1 to 99.',
   'servings.adjusted': 'Amounts converted for {count} servings. The saved recipe stays unchanged.',
   'recipe.cook': 'Cook',
+  'recipe.pdf': 'As PDF',
+
+  'pdf.title': 'Export as PDF',
+  'pdf.count': 'In the PDF: {count} recipe(s)',
+  'pdf.shoppingList': 'Include shopping list',
+  'pdf.shoppingListHint': 'The ingredients of all recipes are combined and added at the end.',
+  'pdf.create': 'Create PDF',
+  'pdf.creating': 'Creating PDF …',
 
   'cook.backToRecipe': 'Back to recipe',
   'cook.servingsFor': 'For {count} servings',
