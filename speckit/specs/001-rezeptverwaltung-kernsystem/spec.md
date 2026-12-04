@@ -441,10 +441,11 @@ vergleichen, einen Fehler korrigieren und speichern.
 - Ein Benutzer gehört genau einem Mandanten; der Administrator gehört keinem Mandanten.
 - Der „Standard-Datenbestand“ für Performance-Ziele sind bis zu 500 Rezepte je Mandant und bis zu
   20 Mandanten pro Installation.
-- Über den Betrieb des Texterkennungsdienstes (lokal oder Cloud) entscheidet der Auftraggeber
-  (Pflichtenheft Kap. 5); bis dahin ist der Dienst austauschbar und optional.
-- Das Recipe-Schema-Format für den JSON-Austausch wird vom Auftraggeber freigegeben (Kap. 5); bis
-  dahin gilt das öffentliche schema.org-Format „Recipe“.
+- [NEEDS CLARIFICATION] Über den Betrieb des Texterkennungsdienstes (lokal oder Cloud) entscheidet
+  der Auftraggeber (Pflichtenheft Kap. 5); bis dahin ist der Dienst austauschbar und optional.
+  Betrifft nur US10 (P3).
+- [NEEDS CLARIFICATION] Das Recipe-Schema-Format für den JSON-Austausch wird vom Auftraggeber
+  freigegeben (Kap. 5); bis dahin gilt das öffentliche schema.org-Format „Recipe“. Betrifft nur US9 (P3).
 - Passwort-zurücksetzen per E-Mail ist nicht gefordert; Mandantenadministratoren setzen Passwörter
   ihrer Benutzer zurück.
 - Testdaten (Musterrezepte, Kochbuchfotos) stellt der Auftraggeber bereit (Kap. 5).

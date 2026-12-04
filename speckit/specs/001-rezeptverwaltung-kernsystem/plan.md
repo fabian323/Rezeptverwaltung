@@ -51,7 +51,7 @@ Smartphone ab 360 px Breite; Rezepte/Einkaufsliste offline lesbar (Constitution 
 
 | Grundsatz | Prüfung | Status |
 |---|---|---|
-| I. Spec-First | Plan basiert auf spec.md (Status Draft, keine offenen Klärungen); jede Aufgabe in tasks.md wird einer User Story zugeordnet | ✅ |
+| I. Spec-First | Plan basiert auf spec.md (Status Draft); zwei offene Auftraggeber-Entscheidungen (Texterkennungsdienst, Recipe-Schema) sind in spec.md mit `[NEEDS CLARIFICATION]` markiert und betreffen nur US9/US10 (P3); jede Aufgabe in tasks.md wird einer User Story zugeordnet | ✅ |
 | II. Mandantentrennung & Sicherheit | Mandant nur aus dem Token; alle Repository-Zugriffe mandantengebunden; Rollen per Method Security; BCrypt; Login-Sperre; Geheimnisse über Umgebungsvariablen/`DATA_DIR`; SSRF nicht relevant (kein URL-Import in dieser Spec) | ✅ |
 | III. Testbar & nachweisbar | Integrationstests pro P1-Akzeptanzkriterium; eigene Testklasse `TenantIsolationTest` versucht Fremdzugriffe auf jeden Endpunkt; Abnahme per quickstart.md | ✅ |
 | IV. Selbst gehostet & datensparsam | Eine `.jar`, H2-Datei, Flyway, Backup vor Migration + täglich; KI nur mit `ANTHROPIC_API_KEY` | ✅ |
