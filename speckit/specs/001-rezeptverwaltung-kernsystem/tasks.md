@@ -40,7 +40,7 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 - [ ] T001 Spring-Boot-4.0.x-Projekt (Java 21, Maven Wrapper) mit Web, Security, Data JPA, Validation, Flyway, H2, OpenPDF anlegen in backend/pom.xml (groupId `at.htl`, artifactId `rezeptverwaltung`, finalName `rezeptverwaltung`)
 - [ ] T002 [P] Angular-22-Projekt (Standalone, Routing, Vitest) anlegen in frontend/ mit Proxy `/api` → `localhost:8080` in frontend/proxy.conf.json
-- [ ] T003 [P] Basis-Konfiguration (PORT, DATA_DIR, JWT_SECRET, ANTHROPIC_API_KEY, Multipart-Limit 20 MB für JSON-Import (Bilder werden fachlich auf 10 MB geprüft, siehe T043/T096), `ddl-auto=validate`, H2-Datei `${DATA_DIR}/rezepte`) in RES/application.properties
+- [ ] T003 [P] Basis-Konfiguration (PORT, DATA_DIR, JWT_SECRET, ANTHROPIC_API_KEY, Multipart-Limit 20 MB für JSON-Import (Bilder werden fachlich auf 10 MB geprüft, siehe T043/T097), `ddl-auto=validate`, H2-Datei `${DATA_DIR}/rezepte`) in RES/application.properties
 - [ ] T004 [P] Root-.gitignore (data/, target/, node_modules/, dist/, *.log) und .editorconfig in .gitignore
 - [ ] T005 [P] Build-Skript, das das Angular-Build nach RES/static kopiert und die Jar baut, in build.ps1
 
@@ -168,12 +168,13 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 - [ ] T057 [P] [US4] Unit-Tests für Skalierung und Anzeige (200 g ×1,5; Bereich 2–3 ×2; mengenlos unverändert; Rundung 2 Stellen; ½/¼/⅓) in FE/core/scaling.spec.ts
 - [ ] T058 [P] [US4] Komponententest Portionsregler: 4 → 6 Portionen ändert angezeigte Mengen und löst keinen Speicheraufruf aus (US4 AC1/AC3) in FE/shared/servings-control.spec.ts
+- [ ] T059 [P] [US4] Komponententest Kochansicht: übernimmt gewählte Portionszahl, zeigt skalierte Zutaten, dann je einen Schritt mit Weiter/Zurück; fordert Wake-Lock an und läuft ohne Wake-Lock-Unterstützung fehlerfrei (US4 AC4) in FE/pages/cook.page.spec.ts
 
 ### Implementation for User Story 4
 
-- [ ] T059 [P] [US4] Skalierungs- und Formatierungsfunktionen (research.md R-08, Eingabe innerhalb data-model.md recipe.servings) in FE/core/scaling.ts
-- [ ] T060 [US4] Portionsregler (−/+ und Eingabe) in der Detailansicht, Mengen live umrechnen in FE/shared/servings-control.ts und FE/pages/recipe-detail.page.ts
-- [ ] T061 [US4] Kochansicht für das Handy (große Schrift, Schritt für Schritt, Bildschirm bleibt an) in FE/pages/cook.page.ts
+- [ ] T060 [P] [US4] Skalierungs- und Formatierungsfunktionen (research.md R-08, Eingabe innerhalb data-model.md recipe.servings) in FE/core/scaling.ts
+- [ ] T061 [US4] Portionsregler (−/+ und Eingabe) in der Detailansicht, Mengen live umrechnen in FE/shared/servings-control.ts und FE/pages/recipe-detail.page.ts
+- [ ] T062 [US4] Kochansicht (US4 AC4): skalierte Zutaten, dann ein Schritt pro Bildschirm in großer Schrift mit Weiter/Zurück, Bildschirm bleibt an per Wake-Lock (falls unterstützt, bei Rückkehr in die App neu anfordern) in FE/pages/cook.page.ts
 
 **Checkpoint**: Portionsrechner korrekt in Detail- und Kochansicht
 
@@ -187,15 +188,15 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T062 [P] [US5] Tests: 2× 200 g Mehl → 400 g; unterschiedliche Einheiten getrennt; Portionen berücksichtigt; abhaken bleibt; Liste anderer Benutzer unsichtbar; nach Rezeptlöschung bleibt Liste in BT/shopping/ShoppingControllerTest.java
-- [ ] T063 [US5] Einkaufslisten-Endpunkte in BT/TenantIsolationTest.java ergänzen (auch fremder Benutzer im selben Mandanten → 404)
+- [ ] T063 [P] [US5] Tests: 2× 200 g Mehl → 400 g; unterschiedliche Einheiten getrennt; Portionen berücksichtigt; abhaken bleibt; Liste anderer Benutzer unsichtbar; nach Rezeptlöschung bleibt Liste in BT/shopping/ShoppingControllerTest.java
+- [ ] T064 [US5] Einkaufslisten-Endpunkte in BT/TenantIsolationTest.java ergänzen (auch fremder Benutzer im selben Mandanten → 404)
 
 ### Implementation for User Story 5
 
-- [ ] T064 [P] [US5] Entity `ShoppingItem` + Repository (nur `...ByUserId`) gemäß data-model.md shopping_item.tenant_id, shopping_item.user_id, shopping_item.name, shopping_item.name_key, shopping_item.amount, shopping_item.unit, shopping_item.checked in BE/shopping/ShoppingItem.java und BE/shopping/ShoppingItemRepository.java
-- [ ] T065 [US5] Zusammenfassungslogik (Schlüssel data-model.md shopping_item.name_key + shopping_item.unit, nur offene Einträge addieren) laut research.md R-09 in BE/shopping/ShoppingService.java
-- [ ] T066 [US5] Endpunkte `/api/shopping…` inkl. `from-recipes` laut contracts/rest-api.md in BE/shopping/ShoppingController.java
-- [ ] T067 [US5] Einkaufslisten-Seite (abhaken, manuell ergänzen, löschen, erledigte/alle leeren; handyoptimiert) und Aktion „Einkaufsliste generieren“ aus der Mehrfachauswahl in FE/pages/shopping.page.ts und FE/pages/recipes.page.ts
+- [ ] T065 [P] [US5] Entity `ShoppingItem` + Repository (nur `...ByUserId`) gemäß data-model.md shopping_item.tenant_id, shopping_item.user_id, shopping_item.name, shopping_item.name_key, shopping_item.amount, shopping_item.unit, shopping_item.checked in BE/shopping/ShoppingItem.java und BE/shopping/ShoppingItemRepository.java
+- [ ] T066 [US5] Zusammenfassungslogik (Schlüssel data-model.md shopping_item.name_key + shopping_item.unit, nur offene Einträge addieren) laut research.md R-09 in BE/shopping/ShoppingService.java
+- [ ] T067 [US5] Endpunkte `/api/shopping…` inkl. `from-recipes` laut contracts/rest-api.md in BE/shopping/ShoppingController.java
+- [ ] T068 [US5] Einkaufslisten-Seite (abhaken, manuell ergänzen, löschen, erledigte/alle leeren; handyoptimiert) und Aktion „Einkaufsliste generieren“ aus der Mehrfachauswahl in FE/pages/shopping.page.ts und FE/pages/recipes.page.ts
 
 **Checkpoint**: Einkaufsliste funktioniert am Handy und im Browser
 
@@ -209,13 +210,13 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T068 [P] [US6] PDF-Tests: Content-Type, Seitenzahl > 0, Text enthält Titel/Zutaten/Schritte, mit/ohne Einkaufsliste, fremde Rezept-ID → 404 in BT/exchange/PdfExportTest.java
+- [ ] T069 [P] [US6] PDF-Tests: Content-Type, Seitenzahl > 0, Text enthält Titel/Zutaten/Schritte, mit/ohne Einkaufsliste, fremde Rezept-ID → 404 in BT/exchange/PdfExportTest.java
 
 ### Implementation for User Story 6
 
-- [ ] T069 [US6] PDF-Erzeugung mit OpenPDF (Titelbild, Portionen, Dauer, Zutaten skaliert, Schritte, optionale zusammengefasste Einkaufsliste über ShoppingService-Logik ohne Speichern) laut research.md R-10 in BE/exchange/PdfExportService.java
-- [ ] T070 [US6] `POST /api/export/pdf` in BE/exchange/ExportController.java
-- [ ] T071 [US6] PDF-Export aus Detailansicht und Mehrfachauswahl mit Option „Einkaufsliste mitdrucken“ (Standard an, gespeichert pro Gerät) in FE/shared/pdf-export-dialog.ts
+- [ ] T070 [US6] PDF-Erzeugung mit OpenPDF (Titelbild, Portionen, Dauer, Zutaten skaliert, Schritte, optionale zusammengefasste Einkaufsliste über ShoppingService-Logik ohne Speichern) laut research.md R-10 in BE/exchange/PdfExportService.java
+- [ ] T071 [US6] `POST /api/export/pdf` in BE/exchange/ExportController.java
+- [ ] T072 [US6] PDF-Export aus Detailansicht und Mehrfachauswahl mit Option „Einkaufsliste mitdrucken“ (Standard an, gespeichert pro Gerät) in FE/shared/pdf-export-dialog.ts
 
 **Checkpoint**: Abnahmefunktion PDF erfüllt
 
@@ -229,21 +230,21 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 7 ⚠️
 
-- [ ] T072 [P] [US7] Rollentests: U → 403 auf `/api/admin/**` und `/api/tenant/**`; TA → 403 auf `/api/admin/**`; letzter TA löschen/herabstufen → 409; TA von Mandant A erhält 404 bei GET/PUT/DELETE `/api/tenant/users/{id}` und Passwort-Reset für Benutzer von Mandant B (US7 AC3) in BT/RoleAccessTest.java
-- [ ] T073 [P] [US7] Mandanten-Tests: anlegen mit TA, umbenennen (Name doppelt → 409), deaktivieren → Login abgelehnt, Daten bleiben in BT/tenant/TenantAdminControllerTest.java
-- [ ] T074 [P] [US7] Registrierungs-Tests: gültiger Code → Konto im richtigen Mandanten; ungültiger/erneuerter Code → neutrale 400; abgeschaltet → 400; E-Mail doppelt → 409; Code-Raten → 429 in BT/auth/RegistrationTest.java
+- [ ] T073 [P] [US7] Rollentests: U → 403 auf `/api/admin/**` und `/api/tenant/**`; TA → 403 auf `/api/admin/**`; letzter TA löschen/herabstufen → 409; TA von Mandant A erhält 404 bei GET/PUT/DELETE `/api/tenant/users/{id}` und Passwort-Reset für Benutzer von Mandant B (US7 AC3) in BT/RoleAccessTest.java
+- [ ] T074 [P] [US7] Mandanten-Tests: anlegen mit TA, umbenennen (Name doppelt → 409), deaktivieren → Login abgelehnt, Daten bleiben in BT/tenant/TenantAdminControllerTest.java
+- [ ] T075 [P] [US7] Registrierungs-Tests: gültiger Code → Konto im richtigen Mandanten; ungültiger/erneuerter Code → neutrale 400; abgeschaltet → 400; E-Mail doppelt → 409; Code-Raten → 429 in BT/auth/RegistrationTest.java
 
 ### Implementation for User Story 7
 
-- [ ] T075 [US7] Mandantendienst (anlegen inkl. TA, umbenennen, Status ändern) gemäß data-model.md tenant.name, tenant.status in BE/tenant/TenantService.java
-- [ ] T076 [US7] `/api/admin/tenants…` laut contracts/rest-api.md in BE/tenant/TenantAdminController.java
-- [ ] T077 [US7] Benutzerverwaltung des TA (anlegen, ändern, sperren, Passwort setzen, löschen mit Rezeptübertragung, Schutz letzter TA) gemäß data-model.md app_user.email, app_user.display_name, app_user.password_hash (Passwort min. 8 Zeichen), app_user.role, app_user.status in BE/user/TenantUserService.java und BE/user/TenantUserController.java
-- [ ] T078 [US7] Einladungscode erzeugen/erneuern/abschalten (Alphabet ohne 0/O/1/I) laut research.md R-06 und data-model.md tenant.invite_code in BE/tenant/InviteCodeService.java und BE/user/TenantUserController.java
-- [ ] T079 [US7] `POST /api/auth/register` mit Code-Prüfung und IP-Begrenzung in BE/auth/AuthController.java und BE/auth/AuthService.java
-- [ ] T080 [P] [US7] Administrator-Seite Mandanten (Liste mit Zählern, anlegen, umbenennen, aktivieren/deaktivieren) in FE/pages/admin-tenants.page.ts
-- [ ] T081 [P] [US7] TA-Seite Team (Benutzerliste, anlegen, Rolle/Status ändern, Passwort zurücksetzen, löschen mit Bestätigung, Einladungscode anzeigen/erneuern/abschalten) in FE/pages/tenant-users.page.ts
-- [ ] T082 [P] [US7] Registrierungsseite (Einladungscode, Name, E-Mail, Passwort) in FE/pages/register.page.ts
-- [ ] T083 [US7] Rollenabhängige Navigation und Guards (Admin, TA) in FE/core/role.guard.ts und FE/app.ts
+- [ ] T076 [US7] Mandantendienst (anlegen inkl. TA, umbenennen, Status ändern) gemäß data-model.md tenant.name, tenant.status in BE/tenant/TenantService.java
+- [ ] T077 [US7] `/api/admin/tenants…` laut contracts/rest-api.md in BE/tenant/TenantAdminController.java
+- [ ] T078 [US7] Benutzerverwaltung des TA (anlegen, ändern, sperren, Passwort setzen, löschen mit Rezeptübertragung, Schutz letzter TA) gemäß data-model.md app_user.email, app_user.display_name, app_user.password_hash (Passwort min. 8 Zeichen), app_user.role, app_user.status in BE/user/TenantUserService.java und BE/user/TenantUserController.java
+- [ ] T079 [US7] Einladungscode erzeugen/erneuern/abschalten (Alphabet ohne 0/O/1/I) laut research.md R-06 und data-model.md tenant.invite_code in BE/tenant/InviteCodeService.java und BE/user/TenantUserController.java
+- [ ] T080 [US7] `POST /api/auth/register` mit Code-Prüfung und IP-Begrenzung in BE/auth/AuthController.java und BE/auth/AuthService.java
+- [ ] T081 [P] [US7] Administrator-Seite Mandanten (Liste mit Zählern, anlegen, umbenennen, aktivieren/deaktivieren) in FE/pages/admin-tenants.page.ts
+- [ ] T082 [P] [US7] TA-Seite Team (Benutzerliste, anlegen, Rolle/Status ändern, Passwort zurücksetzen, löschen mit Bestätigung, Einladungscode anzeigen/erneuern/abschalten) in FE/pages/tenant-users.page.ts
+- [ ] T083 [P] [US7] Registrierungsseite (Einladungscode, Name, E-Mail, Passwort) in FE/pages/register.page.ts
+- [ ] T084 [US7] Rollenabhängige Navigation und Guards (Admin, TA) in FE/core/role.guard.ts und FE/app.ts
 
 **Checkpoint**: System kann ohne Startdaten in Betrieb genommen werden
 
@@ -257,14 +258,14 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 8 ⚠️
 
-- [ ] T084 [P] [US8] Tests `PUT /api/auth/me/settings` (gültige/ungültige Werte, Persistenz) und `PUT /api/auth/me/password` (altes Token danach 401) in BT/auth/SettingsTest.java
-- [ ] T085 [P] [US8] Test, dass de.ts und en.ts dieselben Schlüssel haben, in FE/core/i18n/i18n.spec.ts
+- [ ] T085 [P] [US8] Tests `PUT /api/auth/me/settings` (gültige/ungültige Werte, Persistenz) und `PUT /api/auth/me/password` (altes Token danach 401) in BT/auth/SettingsTest.java
+- [ ] T086 [P] [US8] Test, dass de.ts und en.ts dieselben Schlüssel haben, in FE/core/i18n/i18n.spec.ts
 
 ### Implementation for User Story 8
 
-- [ ] T086 [US8] Einstellungen und Passwortänderung gemäß data-model.md app_user.theme, app_user.language, app_user.password_changed_at in BE/auth/AuthController.java und BE/auth/AuthService.java
-- [ ] T087 [US8] Einstellungsseite (Bereich „Darstellung“: Hell/Dunkel/System; Sprache DE/EN; Passwort ändern) mit Übernahme beim Login in FE/pages/settings.page.ts und FE/core/auth.service.ts
-- [ ] T088 [US8] Alle Oberflächentexte aus vorherigen Stories in FE/core/i18n/de.ts und FE/core/i18n/en.ts vervollständigen
+- [ ] T087 [US8] Einstellungen und Passwortänderung gemäß data-model.md app_user.theme, app_user.language, app_user.password_changed_at in BE/auth/AuthController.java und BE/auth/AuthService.java
+- [ ] T088 [US8] Einstellungsseite (Bereich „Darstellung“: Hell/Dunkel/System; Sprache DE/EN; Passwort ändern) mit Übernahme beim Login in FE/pages/settings.page.ts und FE/core/auth.service.ts
+- [ ] T089 [US8] Alle Oberflächentexte aus vorherigen Stories in FE/core/i18n/de.ts und FE/core/i18n/en.ts vervollständigen
 
 **Checkpoint**: Alle Abnahmefunktionen der Ausbaustufe 1 vorhanden
 
@@ -278,13 +279,13 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 9 ⚠️
 
-- [ ] T089 [P] [US9] Round-Trip-Test (Export → Import in anderem Mandanten → Felder identisch), ungültige Datei → 400 und nichts gespeichert, > 500 Rezepte → 400 in BT/exchange/JsonExchangeTest.java
+- [ ] T090 [P] [US9] Round-Trip-Test (Export → Import in anderem Mandanten → Felder identisch), ungültige Datei → 400 und nichts gespeichert, > 500 Rezepte → 400, Rezept ohne `totalTime`/`recipeYield` → importiert mit 30 min/4 Portionen und `warnings` in BT/exchange/JsonExchangeTest.java
 
 ### Implementation for User Story 9
 
-- [ ] T090 [US9] Abbildung Rezept ⇄ schema.org Recipe laut contracts/recipe-exchange.md (ISO-8601-Dauer, Zutaten über IngredientParser) in BE/exchange/SchemaOrgMapper.java
-- [ ] T091 [US9] `POST /api/export/json` und `POST /api/import/json` (eine Transaktion, Kategorien bei Bedarf anlegen) in BE/exchange/ExportController.java und BE/exchange/ImportController.java
-- [ ] T092 [US9] JSON-Export in Mehrfachauswahl und Importseite mit Fehlerliste in FE/pages/import.page.ts und FE/pages/recipes.page.ts
+- [ ] T091 [US9] Abbildung Rezept ⇄ schema.org Recipe laut contracts/recipe-exchange.md (ISO-8601-Dauer, Zutaten über IngredientParser, Ersatzwerte + `warnings` für fehlende Dauer/Portionen) in BE/exchange/SchemaOrgMapper.java
+- [ ] T092 [US9] `POST /api/export/json` und `POST /api/import/json` (eine Transaktion, Kategorien bei Bedarf anlegen) in BE/exchange/ExportController.java und BE/exchange/ImportController.java
+- [ ] T093 [US9] JSON-Export in Mehrfachauswahl und Importseite mit Fehlerliste in FE/pages/import.page.ts und FE/pages/recipes.page.ts
 
 **Checkpoint**: Datenaustausch mit Fremdsystemen möglich
 
@@ -298,14 +299,14 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 10 ⚠️
 
-- [ ] T093 [P] [US10] Tests mit gemocktem Extractor: Entwurf wird nicht gespeichert; 11 MB → 413; GIF → 415; Dienstfehler → 503; ohne Key `available=false` in BT/exchange/ImageImportTest.java
+- [ ] T094 [P] [US10] Tests mit gemocktem Extractor: Entwurf wird nicht gespeichert; 11 MB → 413; GIF → 415; Dienstfehler → 503; ohne Key `available=false` in BT/exchange/ImageImportTest.java
 
 ### Implementation for User Story 10
 
-- [ ] T094 [P] [US10] Interface `RecipeDraftExtractor` (austauschbar, research.md R-16) in BE/exchange/RecipeDraftExtractor.java
-- [ ] T095 [US10] Implementierung über die Anthropic Messages API (Modell konfigurierbar, JSON-Antwort → RecipeInput) in BE/exchange/ClaudeRecipeDraftExtractor.java
-- [ ] T096 [US10] `POST /api/import/image` und `GET /api/import/image/available` in BE/exchange/ImportController.java
-- [ ] T097 [US10] Reiter „Foto/Scan“ im Editor: Kamera/Datei, Fortschritt, Entwurf ins Formular übernehmen, verständliche Fehler mit „Erneut versuchen“ in FE/pages/recipe-editor.page.ts
+- [ ] T095 [P] [US10] Interface `RecipeDraftExtractor` (austauschbar, research.md R-16) in BE/exchange/RecipeDraftExtractor.java
+- [ ] T096 [US10] Implementierung über die Anthropic Messages API (Modell konfigurierbar, JSON-Antwort → RecipeInput) in BE/exchange/ClaudeRecipeDraftExtractor.java
+- [ ] T097 [US10] `POST /api/import/image` und `GET /api/import/image/available` in BE/exchange/ImportController.java
+- [ ] T098 [US10] Reiter „Foto/Scan“ im Editor: Kamera/Datei, Fortschritt, Entwurf ins Formular übernehmen, verständliche Fehler mit „Erneut versuchen“ in FE/pages/recipe-editor.page.ts
 
 **Checkpoint**: Alle User Stories umgesetzt
 
@@ -315,17 +316,17 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 **Purpose**: Smartphone-App, Betrieb, Doku, Abnahme
 
-- [ ] T098 [P] PWA: Manifest, Icons (any + maskable, Apple-Touch), Installationshinweis in den Einstellungen in frontend/public/manifest.webmanifest und FE/pages/settings.page.ts
-- [ ] T099 Service Worker (App-Hülle network-first, GET-Cache für Rezepte/Einkaufsliste, Offline-Hinweis, Cache beim Abmelden leeren) in frontend/public/sw.js und FE/core/api.service.ts
-- [ ] T100 [P] Responsives Feinschliff ab 360 px (Touch-Ziele ≥ 44 px, Safe-Area, untere Navigation) in frontend/src/styles.css
-- [ ] T101 [P] Tägliches Backup 03:00 (DB + Bilder als ZIP, 14 behalten) und `/api/admin/backups` laut research.md R-14 in BE/backup/BackupService.java und BE/backup/BackupController.java
-- [ ] T102 [P] Demo-Generator für 500 Rezepte (nur Profil `dev`) für die Performance-Prüfung in BE/config/DemoDataController.java
-- [ ] T103 [P] TLS-Konfiguration über Umgebungsvariablen und NAS-Startskript laut research.md R-13 in RES/application.properties und deploy/start.sh
-- [ ] T104 [P] Benutzer- und Administrationshandbuch (Installation, Rollen, Registrierung, Backup/Wiederherstellung, HTTPS, App installieren) in docs/Handbuch.md
-- [ ] T105 [P] API-Dokumentation aus contracts/rest-api.md und SQL-Schema-Übersicht in docs/API.md und docs/schema.sql
-- [ ] T106 README mit Start, Demo-Zugängen und Spec-Kit-Ablauf in README.md
-- [ ] T107 Performance-Prüfung SC-003/SC-004 mit 500 Rezepten, Ergebnisse notieren in specs/001-rezeptverwaltung-kernsystem/quickstart.md
-- [ ] T108 Gesamte Abnahme A1–A16 laut quickstart.md durchführen und Protokoll anlegen in specs/001-rezeptverwaltung-kernsystem/abnahme.md
+- [ ] T099 [P] PWA: Manifest, Icons (any + maskable, Apple-Touch), Installationshinweis in den Einstellungen in frontend/public/manifest.webmanifest und FE/pages/settings.page.ts
+- [ ] T100 Service Worker (App-Hülle network-first, GET-Cache für Rezepte/Einkaufsliste, Offline-Hinweis, Cache beim Abmelden leeren) in frontend/public/sw.js und FE/core/api.service.ts
+- [ ] T101 [P] Responsives Feinschliff ab 360 px (Touch-Ziele ≥ 44 px, Safe-Area, untere Navigation) in frontend/src/styles.css
+- [ ] T102 [P] Tägliches Backup 03:00 (DB + Bilder als ZIP, 14 behalten) und `/api/admin/backups` laut research.md R-14 in BE/backup/BackupService.java und BE/backup/BackupController.java
+- [ ] T103 [P] Demo-Generator `POST /api/admin/demo-data` laut contracts/rest-api.md (nur Profil `dev`, inkl. Testbildern) für die Performance-Prüfung in BE/config/DemoDataController.java
+- [ ] T104 [P] HTTPS-Betrieb laut research.md R-13: `server.forward-headers-strategy=native` für den NAS-Reverse-Proxy, optional `server.ssl.*` über Umgebungsvariablen, NAS-Startskript; Handbuch-Abschnitt Let's Encrypt + DDNS in RES/application.properties und deploy/start.sh
+- [ ] T105 [P] Benutzer- und Administrationshandbuch (Installation, Rollen, Registrierung, Backup/Wiederherstellung, HTTPS, App installieren) in docs/Handbuch.md
+- [ ] T106 [P] API-Dokumentation aus contracts/rest-api.md und SQL-Schema-Übersicht in docs/API.md und docs/schema.sql
+- [ ] T107 README mit Start, Demo-Zugängen und Spec-Kit-Ablauf in README.md
+- [ ] T108 Performance-Prüfung SC-003/SC-004 mit 500 Rezepten, Ergebnisse notieren in specs/001-rezeptverwaltung-kernsystem/quickstart.md
+- [ ] T109 Gesamte Abnahme A1–A16 laut quickstart.md durchführen (inkl. Messung SC-010: Anteil richtig erkannter Zutatenzeilen bei 10 Fotos, Ziel ≥ 80 %) und Protokoll anlegen in specs/001-rezeptverwaltung-kernsystem/abnahme.md
 
 ---
 
@@ -336,7 +337,7 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 - **Setup (Phase 1)**: keine Abhängigkeiten
 - **Foundational (Phase 2)**: nach Setup – blockiert alle User Stories
 - **User Stories (Phase 3–12)**: nach Foundational
-- **Polish (Phase 13)**: nach den gewünschten Stories; T098–T100 können ab US3 parallel laufen
+- **Polish (Phase 13)**: nach den gewünschten Stories; T099–T101 können ab US3 parallel laufen
 
 ### User Story Dependencies
 
@@ -345,7 +346,7 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 - **US3 (P1)**: braucht Rezepte aus US2
 - **US4 (P1)**: braucht Detailansicht aus US2
 - **US5 (P1)**: braucht Rezepte aus US2; Mehrfachauswahl-Aktion aus US3 (Seite auch ohne nutzbar)
-- **US6 (P1)**: braucht US2; Einkaufsliste-im-PDF nutzt Zusammenfassung aus US5 (T065)
+- **US6 (P1)**: braucht US2; Einkaufsliste-im-PDF nutzt Zusammenfassung aus US5 (T066)
 - **US7 (P1)**: nur Foundational + US1 (Login) – unabhängig von Rezepten
 - **US8 (P2)**: nur Foundational + US1
 - **US9 (P3)**: braucht US2 (IngredientParser, Rezepte)
@@ -354,7 +355,7 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 ### Within Each User Story
 
 - Tests zuerst (müssen fehlschlagen), dann Entities → Services → Controller → Oberfläche
-- `TenantIsolationTest` wird in jeder Story mit neuen Endpunkten erweitert (T024, T033, T063)
+- `TenantIsolationTest` wird in jeder Story mit neuen Endpunkten erweitert (T024, T033, T064)
 
 ### Parallel Opportunities
 
@@ -400,6 +401,15 @@ Michael: US1 (Login) → US7 (Verwaltung/Registrierung) → US8 (Einstellungen) 
 2. US1 (Anmelden, Mandantentrennung) + US2 (Rezepte verwalten)
 3. **STOP and VALIDATE**: quickstart.md A1, A5–A7 – erstes vorführbares Produkt
 4. Danach US3, US4 → Kochalltag nutzbar
+
+### Umfang und Zeitbedarf (realistisch für 2 Personen)
+
+- **Pflicht für die Abnahme (Pflichtenheft 4.4)**: Phase 1–10 (Setup bis US8) und aus Phase 13
+  PWA, Backup, HTTPS, Handbuch, Abnahme – rund 90 Aufgaben.
+- **Nur bei verbleibender Zeit**: Phase 11–12 (US9 JSON, US10 Foto-Import, Ausbaustufe 2).
+- Grobe Schätzung: Setup + Foundational ≈ 1–2 Wochen gemeinsam, danach je Story 2–5 Tage pro
+  Person. Zeitplan vor Beginn mit der Lehrkraft abgleichen und nach dem MVP neu bewerten; wenn es
+  knapp wird, zuerst Ausbaustufe 2 streichen, nie Tests oder Mandantentrennung.
 
 ### Incremental Delivery
 

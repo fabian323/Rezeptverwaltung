@@ -23,7 +23,7 @@ app_user 1───* recipe (creator)
 | id | BIGINT PK | |
 | name | VARCHAR(100) | Pflicht, eindeutig (ohne Groß-/Kleinschreibung) |
 | status | VARCHAR(20) | `ACTIVE` \| `DISABLED`, Standard `ACTIVE` |
-| invite_code | VARCHAR(12) | eindeutig, 8 Zeichen ohne 0/O/1/I, nullable = Registrierung aus |
+| invite_code | VARCHAR(8) | eindeutig, genau 8 Zeichen aus A–Z und 2–9 ohne 0/O/1/I, gespeichert ohne Bindestrich in Großbuchstaben; Anzeige als `XXXX-XXXX`; Eingabe ignoriert Bindestrich, Leerzeichen und Groß-/Kleinschreibung; nullable = Registrierung aus |
 | created_at | TIMESTAMP | Pflicht |
 
 **Zustände**: `ACTIVE` ⇄ `DISABLED` (nur Administrator). `DISABLED` → keine Anmeldung/Registrierung

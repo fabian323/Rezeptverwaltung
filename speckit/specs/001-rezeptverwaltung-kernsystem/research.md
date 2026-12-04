@@ -112,11 +112,17 @@ Erfahrungswerte stammen auch aus dem Vorgängerprototyp im Repository (`../backe
   zwei Sprachen unnötig).
 
 ## R-13 Verschlüsselte Übertragung (FR-053, Pflichtenheft 4.6)
-- **Decision**: TLS wahlweise direkt in Spring Boot (`server.ssl.*` mit PKCS12-Zertifikat über
-  Umgebungsvariablen) oder über den Reverse-Proxy des NAS (z. B. Synology/QNAP). Für die
-  Installation als App am Handy ist HTTPS nötig; Anleitung im Handbuch.
-- **Rationale**: Ohne Codeänderung beide Betriebsarten möglich.
-- **Alternatives considered**: Eigenes Zertifikatsmanagement in der App (zu aufwendig).
+- **Decision**: Standardbetrieb über den Reverse-Proxy des NAS (z. B. Synology/QNAP) mit einem
+  Let's-Encrypt-Zertifikat für eine DDNS-Domain; die Anwendung selbst lauscht dann nur lokal per
+  HTTP. Alternative ohne Proxy: TLS direkt in Spring Boot (`server.ssl.*` mit PKCS12-Zertifikat
+  über Umgebungsvariablen). Hinter dem Proxy werden `X-Forwarded-*`-Header ausgewertet
+  (`server.forward-headers-strategy=native`). HTTP nur für die lokale Entwicklung (`localhost`).
+- **Rationale**: Pflichtenheft 4.6 verlangt TLS; Browser installieren PWAs und Service Worker nur
+  über HTTPS (Ausnahme `localhost`). Selbstsignierte Zertifikate werden von Handys nicht
+  akzeptiert, Let's Encrypt über den NAS-Proxy ist kostenlos und erneuert sich automatisch.
+- **Alternatives considered**: Selbstsigniertes Zertifikat (Warnungen, PWA-Installation am Handy
+  scheitert); Tunnel-Dienste wie Tailscale-Funnel/Cloudflare (externer Dienst, Constitution IV);
+  eigenes Zertifikatsmanagement in der App (zu aufwendig).
 
 ## R-14 Backup und Wiederherstellung (FR-051, SC-008)
 - **Decision**: Täglich 03:00 Uhr ZIP aus DB-Backup + Bilderordner nach `DATA_DIR/backups/`,

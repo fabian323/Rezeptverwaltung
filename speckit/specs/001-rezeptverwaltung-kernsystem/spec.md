@@ -95,7 +95,9 @@ Kategorie- und Zeitfilter kombinieren und prüfen, dass nur passende Rezepte ers
 ### User Story 4 - Portionen anpassen und kochen (Priority: P1)
 
 Ein Benutzer öffnet ein Rezept beim Kochen (Browser oder Smartphone), stellt die gewünschte
-Personenanzahl ein und alle Zutatenmengen werden proportional umgerechnet. (S-4, F-40)
+Personenanzahl ein und alle Zutatenmengen werden proportional umgerechnet. Am Smartphone nutzt er
+dafür eine Kochansicht, die einen Schritt nach dem anderen groß anzeigt. (S-4, F-40,
+Pflichtenheft 3.5.1 „Detailansicht beim Kochen“)
 
 **Why this priority**: Der Portionsrechner ist ein Kernmehrwert und Abnahmekriterium.
 
@@ -110,6 +112,9 @@ prüfen, dass 300 g angezeigt werden.
    geändert werden, **Then** bleibt diese Zeile unverändert.
 3. **Given** eine geänderte Portionsanzahl, **When** der Benutzer die Ansicht verlässt, **Then**
    bleibt das gespeicherte Rezept unverändert.
+4. **Given** die Detailansicht mit gewählter Portionszahl, **When** der Benutzer „Kochen“ wählt,
+   **Then** zeigt die Kochansicht die skalierten Zutaten und danach jeweils einen Schritt groß mit
+   „Weiter“/„Zurück“; der Bildschirm bleibt an, sofern das Gerät dies unterstützt.
 
 ---
 
@@ -374,7 +379,9 @@ vergleichen, einen Fehler korrigieren und speichern.
   Wiederherstellungsverfahren bieten.
 - **FR-052**: Bei Fehlern (ungültige Eingaben, Verbindungsabbruch, fehlgeschlagene Erkennung) MUSS
   eine verständliche Meldung erscheinen und der Vorgang wiederholbar sein.
-- **FR-053**: Die Kommunikation zwischen Geräten und Server MUSS verschlüsselt erfolgen können.
+- **FR-053**: Im Betrieb MUSS die Kommunikation zwischen Geräten und Server über HTTPS (TLS)
+  erfolgen (Pflichtenheft 4.6); unverschlüsseltes HTTP ist nur für die lokale Entwicklung erlaubt.
+  HTTPS ist zugleich Voraussetzung, um die App am Smartphone zu installieren und offline zu nutzen.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -441,3 +448,7 @@ vergleichen, einen Fehler korrigieren und speichern.
 - Passwort-zurücksetzen per E-Mail ist nicht gefordert; Mandantenadministratoren setzen Passwörter
   ihrer Benutzer zurück.
 - Testdaten (Musterrezepte, Kochbuchfotos) stellt der Auftraggeber bereit (Kap. 5).
+- Rezeptbilder: bis zu 8 Bilder je Rezept, Formate JPEG und PNG, je höchstens 10 MB (gleiche
+  Grenze wie beim Foto-Import, Pflichtenheft F-21).
+- Betrieb mit HTTPS: Standardweg ist der Reverse-Proxy des NAS mit einem kostenlosen
+  Let's-Encrypt-Zertifikat für eine (DDNS-)Domain; Zugriff von unterwegs nur per VPN.
