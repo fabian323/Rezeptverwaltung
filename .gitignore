@@ -1,0 +1,25 @@
+# Laufzeitdaten (Datenbank, JWT-Secret, Backups) - nie committen
+data/
+data_alt_*/
+backend/data/
+backend/data-*/
+**/jwt.secret
+*.mv.db
+*.trace.db
+
+# Logs
+*.log
+*.err
+
+# Build-Ausgaben
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+nas-deploy/*.jar
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
