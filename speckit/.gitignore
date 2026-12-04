@@ -1,0 +1,24 @@
+# Laufzeitdaten (Datenbank, JWT-Geheimnis, Bilder, Backups) - nie committen
+data/
+**/jwt.secret
+*.mv.db
+*.trace.db
+
+# Build-Ausgaben
+target/
+node_modules/
+dist/
+.angular/
+backend/src/main/resources/static/
+
+# Logs
+*.log
+*.err
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
