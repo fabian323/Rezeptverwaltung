@@ -1,1 +1,0 @@
-var e={FREE:{de:`Kostenlos (Familie & Freunde bis 10 Personen)`,en:`Free (family & friends up to 10 people)`,users:10,recipes:100,mb:100,gastro:!1},GASTRO_STARTER:{de:`Gastro Starter`,en:`Gastro Starter`,users:15,recipes:300,mb:250,gastro:!0},GASTRO_PRO:{de:`Gastro Pro`,en:`Gastro Pro`,users:50,recipes:1e3,mb:500,gastro:!0}};export{e as t};
