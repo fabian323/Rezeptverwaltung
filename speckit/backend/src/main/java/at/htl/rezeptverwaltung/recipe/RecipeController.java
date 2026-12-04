@@ -1,5 +1,7 @@
 package at.htl.rezeptverwaltung.recipe;
 
+import at.htl.rezeptverwaltung.recipe.RecipeDtos.BulkDeleteInput;
+import at.htl.rezeptverwaltung.recipe.RecipeDtos.BulkDeleteResult;
 import at.htl.rezeptverwaltung.recipe.RecipeDtos.ImageDto;
 import at.htl.rezeptverwaltung.recipe.RecipeDtos.ImageOrderInput;
 import at.htl.rezeptverwaltung.recipe.RecipeDtos.RecipeDetail;
@@ -40,9 +42,14 @@ public class RecipeController {
 		this.recipes = recipes;
 	}
 
+	/** Übersicht mit optionaler Suche und Filtern (contracts/rest-api.md, GET /recipes). */
 	@GetMapping
-	public List<RecipeSummary> list(@AuthenticationPrincipal CurrentUser actor) {
-		return recipes.list(actor);
+	public List<RecipeSummary> list(@AuthenticationPrincipal CurrentUser actor,
+									@RequestParam(name = "q", required = false) String q,
+									@RequestParam(name = "categoryId", required = false) List<Long> categoryIds,
+									@RequestParam(name = "maxMinutes", required = false) Integer maxMinutes,
+									@RequestParam(name = "sort", required = false) String sort) {
+		return recipes.search(actor, q, categoryIds, maxMinutes, sort);
 	}
 
 	@GetMapping("/{id}")
@@ -66,6 +73,12 @@ public class RecipeController {
 	public ResponseEntity<Void> delete(@AuthenticationPrincipal CurrentUser actor, @PathVariable long id) {
 		recipes.delete(actor, id);
 		return ResponseEntity.noContent().build();
+	}
+
+	@PostMapping("/bulk-delete")
+	public BulkDeleteResult bulkDelete(@AuthenticationPrincipal CurrentUser actor,
+									   @Valid @RequestBody BulkDeleteInput input) {
+		return recipes.bulkDelete(actor, input.ids());
 	}
 
 	@PostMapping("/{id}/images")

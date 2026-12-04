@@ -1,6 +1,7 @@
 package at.htl.rezeptverwaltung.recipe;
 
 import at.htl.rezeptverwaltung.common.ApiException;
+import at.htl.rezeptverwaltung.recipe.RecipeDtos.BulkDeleteResult;
 import at.htl.rezeptverwaltung.recipe.RecipeDtos.IngredientDto;
 import at.htl.rezeptverwaltung.recipe.RecipeDtos.ImageDto;
 import at.htl.rezeptverwaltung.recipe.RecipeDtos.NamedRef;
@@ -22,12 +23,15 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -51,6 +55,7 @@ public class RecipeService {
 	}
 
 	private final RecipeRepository recipes;
+	private final RecipeSearchRepository recipeSearch;
 	private final CategoryRepository categories;
 	private final RecipeImageRepository recipeImages;
 	private final AppUserRepository users;
@@ -58,10 +63,11 @@ public class RecipeService {
 	private final ImageStorageService storage;
 	private final MessageSource messages;
 
-	public RecipeService(RecipeRepository recipes, CategoryRepository categories, RecipeImageRepository recipeImages,
-						 AppUserRepository users, TenantRepository tenants, ImageStorageService storage,
-						 MessageSource messages) {
+	public RecipeService(RecipeRepository recipes, RecipeSearchRepository recipeSearch, CategoryRepository categories,
+						 RecipeImageRepository recipeImages, AppUserRepository users, TenantRepository tenants,
+						 ImageStorageService storage, MessageSource messages) {
 		this.recipes = recipes;
+		this.recipeSearch = recipeSearch;
 		this.categories = categories;
 		this.recipeImages = recipeImages;
 		this.users = users;
@@ -72,10 +78,71 @@ public class RecipeService {
 
 	@Transactional(readOnly = true)
 	public List<RecipeSummary> list(CurrentUser actor) {
+		return search(actor, null, null, null, null);
+	}
+
+	/**
+	 * Suche und Filter (US3, FR-020–FR-022). Suchbegriff: Teilwort ohne Groß-/Kleinschreibung in Titel,
+	 * Beschreibung, Zutaten und Schritten. Kategorien: UND-verknüpft. Dauer: höchstens {@code maxMinutes}.
+	 * Sortierung: {@code title} (Standard), {@code newest} (zuletzt angelegt zuerst) oder {@code time} (kürzeste zuerst).
+	 */
+	@Transactional(readOnly = true)
+	public List<RecipeSummary> search(CurrentUser actor, String q, List<Long> categoryIds, Integer maxMinutes,
+									  String sort) {
 		long tenantId = tenantOf(actor);
-		return recipes.findAllByTenantId(tenantId, Sort.by("title")).stream()
+		if (maxMinutes != null && maxMinutes < 1) {
+			throw validationError("maxMinutes", "validation.maxMinutes");
+		}
+		String text = q == null ? "" : q.trim().toLowerCase(Locale.ROOT);
+		List<Long> distinctCategories = categoryIds == null ? List.of() : categoryIds.stream().distinct().toList();
+		// Ein Platzhalter-Wert, falls kein Kategoriefilter gesetzt ist (categoryCount = 0 schaltet ihn ab)
+		List<Long> categoryParams = distinctCategories.isEmpty() ? List.of(-1L) : distinctCategories;
+
+		return recipeSearch.search(tenantId, RecipeSearchRepository.likePattern(text),
+						maxMinutes == null ? Integer.MAX_VALUE : maxMinutes,
+						categoryParams, distinctCategories.size(), sortOrder(sort))
+				.stream()
 				.map(recipe -> summary(recipe, actor))
 				.toList();
+	}
+
+	private Sort sortOrder(String sort) {
+		return switch (sort == null ? "title" : sort) {
+			case "title" -> Sort.by("title", "id");
+			case "newest" -> Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"));
+			case "time" -> Sort.by("prepMinutes", "title");
+			default -> throw validationError("sort", "validation.sort");
+		};
+	}
+
+	/**
+	 * Löscht alle Rezepte der Liste, die der Benutzer ändern darf (Ersteller oder Mandantenadministrator).
+	 * Alle anderen IDs – fremde, nicht vorhandene und fremde Mandanten – landen in „skipped“, ohne dass
+	 * ihre Existenz verraten wird.
+	 */
+	@Transactional
+	public BulkDeleteResult bulkDelete(CurrentUser actor, List<Long> ids) {
+		long tenantId = tenantOf(actor);
+		List<Long> deleted = new ArrayList<>();
+		List<Long> skipped = new ArrayList<>();
+		List<String> files = new ArrayList<>();
+		for (Long id : new LinkedHashSet<>(ids)) {
+			Optional<Recipe> found = recipes.findByIdAndTenantId(id, tenantId);
+			if (found.isEmpty() || !canEdit(actor, found.get())) {
+				skipped.add(id);
+				continue;
+			}
+			Recipe recipe = found.get();
+			recipe.getImages().forEach(image -> {
+				files.add(image.getFileRef());
+				files.add(image.getThumbRef());
+			});
+			recipes.delete(recipe);
+			deleted.add(id);
+		}
+		recipes.flush();
+		storage.deleteAfterCommit(files);
+		return new BulkDeleteResult(deleted, skipped);
 	}
 
 	@Transactional(readOnly = true)

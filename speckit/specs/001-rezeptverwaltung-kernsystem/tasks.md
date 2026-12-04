@@ -143,13 +143,13 @@ Feldregeln stehen kanonisch in `data-model.md` und werden als `data-model.md Ent
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T050 [P] [US3] Suchtests: Teilwort in Titel/Beschreibung/Zutat/Schritt, Groß-/Kleinschreibung, Kategorie UND maxMinutes UND q, keine Treffer, Mehrfachlöschen mit `skipped` in BT/recipe/RecipeSearchTest.java
+- [X] T050 [P] [US3] Suchtests: Teilwort in Titel/Beschreibung/Zutat/Schritt, Groß-/Kleinschreibung, Kategorie UND maxMinutes UND q, keine Treffer, Mehrfachlöschen mit `skipped` in BT/recipe/RecipeSearchTest.java
 - [ ] T051 [P] [US3] Komponententest Übersicht: Umschalten Kachel/Liste zeigt dieselben Rezepte (US3 AC1); Eingabe löst Suche ohne Taste aus (US3 AC2); keine Treffer → Hinweis „Keine Rezepte gefunden“ und Filter-Zurücksetzen (US3 AC4) in FE/pages/recipes.page.spec.ts
 
 ### Implementation for User Story 3
 
-- [ ] T052 [US3] Such-/Filterabfrage (JPQL `LOWER LIKE`, DISTINCT, Kategorien UND, `maxMinutes`, Sortierung) laut research.md R-07 in BE/recipe/RecipeSearchRepository.java
-- [ ] T053 [US3] `GET /api/recipes?q&categoryId&maxMinutes&sort` und `POST /api/recipes/bulk-delete` in BE/recipe/RecipeController.java
+- [X] T052 [US3] Such-/Filterabfrage (JPQL `LOWER LIKE`, DISTINCT, Kategorien UND, `maxMinutes`, Sortierung) laut research.md R-07 in BE/recipe/RecipeSearchRepository.java
+- [X] T053 [US3] `GET /api/recipes?q&categoryId&maxMinutes&sort` und `POST /api/recipes/bulk-delete` in BE/recipe/RecipeController.java
 - [ ] T054 [P] [US3] Rezeptkachel und Listenzeile mit Auswahl-Checkbox, Vorschaubild über `thumbUrl` mit `loading="lazy"` in FE/shared/recipe-card.ts und FE/shared/recipe-row.ts
 - [ ] T055 [P] [US3] Filterleiste (Suchfeld mit 250 ms Debounce, Kategorie-Chips, max. Dauer, Zurücksetzen) in FE/shared/filter-bar.ts
 - [ ] T056 [US3] Übersichtsseite (Kachel/Liste umschaltbar, „Keine Rezepte gefunden“, Mehrfachauswahl-Leiste: Löschen, PDF, Einkaufsliste) in FE/pages/recipes.page.ts

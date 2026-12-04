@@ -83,6 +83,14 @@ public final class RecipeDtos {
 	public record ImageOrderInput(@NotEmpty List<Long> imageIds) {
 	}
 
+	/** Mehrfachlöschen (FR-015): IDs der gewünschten Rezepte. */
+	public record BulkDeleteInput(@NotEmpty @Size(max = 500) List<@NotNull Long> ids) {
+	}
+
+	/** Ergebnis: gelöschte und übersprungene IDs (fremde, nicht vorhandene oder ohne Berechtigung). */
+	public record BulkDeleteResult(List<Long> deleted, List<Long> skipped) {
+	}
+
 	public record CategoryInput(@NotBlank @Size(max = 60) String name) {
 	}
 
